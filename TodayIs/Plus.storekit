@@ -16,6 +16,51 @@
       "productID": "com.Swifttom.TodayIs.Plus",
       "referenceName": "Today Is Plus",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "7D150003",
+      "localizations": [
+        {
+          "description": "A small thank-you",
+          "displayName": "A Coffee",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.Swifttom.TodayIs.BaseTip",
+      "referenceName": "A Coffee",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "7D150004",
+      "localizations": [
+        {
+          "description": "A bigger thank-you",
+          "displayName": "A Box of Donuts",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.Swifttom.TodayIs.MediumTip",
+      "referenceName": "A Box of Donuts",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "7D150005",
+      "localizations": [
+        {
+          "description": "A huge thank-you",
+          "displayName": "A Whole Cake",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.Swifttom.TodayIs.BigTip",
+      "referenceName": "A Whole Cake",
+      "type": "Consumable"
     }
   ],
   "settings": {},

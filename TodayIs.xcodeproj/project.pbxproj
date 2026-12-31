@@ -138,6 +138,7 @@
 		7D1500000000000000000519 /* CountdownWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000517 /* CountdownWidget.swift */; };
 		7D150000000000000000051B /* TodayIsWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000051A /* TodayIsWidgetBundle.swift */; };
 		7D150000000000000000051D /* PlusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000051C /* PlusTests.swift */; };
+		7D1500000000000000000531 /* TipFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000530 /* TipFeature.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -308,6 +309,7 @@
 		7D150000000000000000051E /* Plus.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Plus.storekit; sourceTree = "<group>"; };
 		7D150000000000000000051F /* TodayIsWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TodayIsWidget.entitlements; sourceTree = "<group>"; };
 		7D1500000000000000000520 /* TodayIsWatchWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TodayIsWatchWidget.entitlements; sourceTree = "<group>"; };
+		7D1500000000000000000530 /* TipFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipFeature.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -769,6 +771,7 @@
 				7D1500000000000000000512 /* PinFeature.swift */,
 				7D1500000000000000000510 /* CustomHolidaysFeature.swift */,
 				7D150000000000000000050E /* PlusFeature.swift */,
+				7D1500000000000000000530 /* TipFeature.swift */,
 			);
 			path = Plus;
 			sourceTree = "<group>";
@@ -1025,6 +1028,7 @@
 				7D1500000000000000000513 /* PinFeature.swift in Sources */,
 				7D1500000000000000000511 /* CustomHolidaysFeature.swift in Sources */,
 				7D150000000000000000050F /* PlusFeature.swift in Sources */,
+				7D1500000000000000000531 /* TipFeature.swift in Sources */,
 				7D150000000000000000050C /* PlusClient.swift in Sources */,
 				7D1500000000000000000509 /* PlusSync.swift in Sources */,
 				7D1500000000000000000504 /* PlusData.swift in Sources */,
@@ -1177,7 +1181,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = TodayIsWidget/TodayIsWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = TodayIsWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -1202,7 +1206,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = TodayIsWidget/TodayIsWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = TodayIsWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -1347,7 +1351,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = TodayIs/TodayIs.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_ASSET_PATHS = "\"TodayIs/Preview Content\"";
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				ENABLE_PREVIEWS = YES;
@@ -1374,7 +1378,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = TodayIs/TodayIs.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_ASSET_PATHS = "\"TodayIs/Preview Content\"";
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				ENABLE_PREVIEWS = YES;
@@ -1401,7 +1405,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "TodayIsWatchApp WatchKit App/TodayIsWatchApp.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = "TodayIsWatchApp WatchKit App/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1428,7 +1432,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "TodayIsWatchApp WatchKit App/TodayIsWatchApp.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = "TodayIsWatchApp WatchKit App/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1450,7 +1454,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 5.1;
@@ -1468,7 +1472,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 5.1;
@@ -1519,7 +1523,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TodayIsWatchWidget/TodayIsWatchWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = TodayIsWatchWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1543,7 +1547,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TodayIsWatchWidget/TodayIsWatchWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = TodayIsWatchWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

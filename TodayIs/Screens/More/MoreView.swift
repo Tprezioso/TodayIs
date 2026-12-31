@@ -21,6 +21,9 @@ struct MoreView: View {
             }
             NavigationLink("Morning Reminder", destination: ReminderView(store: reminderStore))
             NavigationLink("Change Icon", destination: IconView())
+            NavigationLink("Tip Jar") {
+                TipView(store: Store(initialState: TipFeature.State()) { TipFeature() })
+            }
             NavigationLink("Developer", destination: DeveloperView())
         }.listStyle(InsetGroupedListStyle())
     }

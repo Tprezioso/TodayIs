@@ -277,6 +277,31 @@ struct PlusScreenTests {
 }
 
 @MainActor
+struct TipTests {
+    @Test func tippingSaysThanks() async {
+        let store = TestStore(initialState: TipFeature.State()) { TipFeature() } withDependencies: {
+            $0.tipClient.give = { _ in .bought }
+        }
+        await store.send(.task)
+        await store.receive(\.pricesLoaded) { $0.prices = [.small: "$1.99", .medium: "$4.99", .large: "$9.99"] }
+        await store.send(.tipTapped(.medium)) { $0.giving = .medium }
+        await store.receive(\.finished) { $0.giving = nil; $0.thanks = .medium }
+    }
+
+    @Test func cancellingSaysNothingAndFailingExplains() async {
+        let store = TestStore(initialState: TipFeature.State()) { TipFeature() }
+        await store.send(.tipTapped(.small)) { $0.giving = .small }
+        await store.receive(\.finished) { $0.giving = nil }
+        store.dependencies.tipClient.give = { _ in throw CancellationError() }
+        await store.send(.tipTapped(.small)) { $0.giving = .small }
+        await store.receive(\.finished) {
+            $0.giving = nil
+            $0.message = "The tip didn't go through. You haven't been charged."
+        }
+    }
+}
+
+@MainActor
 struct AppIconTests {
     @Test func everyChoiceIsInTheApp() throws {
         let icons = try #require(Bundle.main.object(forInfoDictionaryKey: "CFBundleIcons") as? [String: Any])
@@ -305,6 +330,16 @@ final class StoreKitTests: XCTestCase {
 
         let ownedAtFirst = await PlusPurchases.refresh()
         XCTAssertFalse(ownedAtFirst)
+        // Tips can be given again and again, and don't unlock Plus.
+        let prices = try await TipClient.liveValue.prices()
+        XCTAssertEqual(prices.count, Tip.allCases.count)
+        for tip in [Tip.small, .small, .medium, .large] {
+            let given = try await TipClient.liveValue.give(tip)
+            XCTAssertEqual(given, .bought)
+        }
+        let ownedAfterTipping = await PlusPurchases.refresh()
+        XCTAssertFalse(ownedAfterTipping)
+
         let price = try await PlusPurchases.product().displayPrice
         XCTAssert(price.contains("4.99"))
         let result = try await PlusPurchases.purchase()
@@ -313,7 +348,7 @@ final class StoreKitTests: XCTestCase {
         let ownedAfterBuying = await PlusPurchases.refresh()
         XCTAssert(ownedAfterBuying)
 
-        let transaction = try XCTUnwrap(session.allTransactions().first)
+        let transaction = try XCTUnwrap(session.allTransactions().first { $0.productIdentifier == PlusPurchases.productID })
         try session.refundTransaction(identifier: transaction.identifier)
         for _ in 0..<20 {
             guard await PlusPurchases.refresh() else { break }

@@ -31,7 +31,7 @@ struct PhoneReminderClient: Sendable {
 
 extension PhoneReminderClient: DependencyKey {
 #if os(watchOS)
-    static let liveValue = PhoneReminderClient(
+    static let liveValue: PhoneReminderClient = PhoneReminderClient(
         publish: { _ in },
         current: {
             NSUbiquitousKeyValueStore.default.data(forKey: CloudKey.phoneReminder)
@@ -51,7 +51,7 @@ extension PhoneReminderClient: DependencyKey {
         }
     )
 #else
-    static let liveValue = PhoneReminderClient(
+    static let liveValue: PhoneReminderClient = PhoneReminderClient(
         publish: { reminder in
             // An iPad's notifications don't show on the watch.
             guard await MainActor.run(body: { UIDevice.current.userInterfaceIdiom == .phone }) else { return }
@@ -70,13 +70,13 @@ extension PhoneReminderClient: DependencyKey {
     )
 #endif
 
-    static let testValue = PhoneReminderClient(
+    static let testValue: PhoneReminderClient = PhoneReminderClient(
         publish: { _ in },
         current: { nil },
         forget: {},
         changes: { AsyncStream { $0.finish() } }
     )
-    static let previewValue = testValue
+    static let previewValue: PhoneReminderClient = testValue
 }
 
 extension DependencyValues {

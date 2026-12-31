@@ -95,7 +95,7 @@ struct ReminderClient: Sendable {
 }
 
 extension ReminderClient: DependencyKey {
-    static let liveValue = ReminderClient(
+    static let liveValue: ReminderClient = ReminderClient(
         requestPermission: {
             (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
         },
@@ -103,12 +103,12 @@ extension ReminderClient: DependencyKey {
         taps: { ReminderTapDelegate.shared.stream }
     )
 
-    static let testValue = ReminderClient(
+    static let testValue: ReminderClient = ReminderClient(
         requestPermission: { true },
         replaceAll: { _ in },
         taps: { AsyncStream { $0.finish() } }
     )
-    static let previewValue = testValue
+    static let previewValue: ReminderClient = testValue
 }
 
 extension DependencyValues {

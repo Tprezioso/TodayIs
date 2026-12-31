@@ -19,7 +19,7 @@ struct ReviewClient: Sendable {
 
 extension ReviewClient: DependencyKey {
 #if os(iOS)
-    static let liveValue = ReviewClient {
+    static let liveValue: ReviewClient = ReviewClient {
         await MainActor.run {
             let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) else { return }
@@ -28,11 +28,11 @@ extension ReviewClient: DependencyKey {
     }
 #else
     // Apps on Apple Watch can't ask for a rating.
-    static let liveValue = ReviewClient {}
+    static let liveValue: ReviewClient = ReviewClient {}
 #endif
 
-    static let previewValue = ReviewClient {}
-    static let testValue = ReviewClient { reportIssue("ReviewClient.request was not expected") }
+    static let previewValue: ReviewClient = ReviewClient {}
+    static let testValue: ReviewClient = ReviewClient { reportIssue("ReviewClient.request was not expected") }
 }
 
 extension DependencyValues {

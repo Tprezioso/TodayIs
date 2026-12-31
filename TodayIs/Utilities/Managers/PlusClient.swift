@@ -34,7 +34,7 @@ struct PlusClient: Sendable {
 }
 
 extension PlusClient: DependencyKey {
-    static let liveValue = PlusClient(
+    static let liveValue: PlusClient = PlusClient(
         isOwned: { PlusStorage.shared.isOwned },
         data: { PlusStorage.shared.data },
         update: { PlusStorage.shared.update($0) },
@@ -55,7 +55,7 @@ extension PlusClient: DependencyKey {
         }
     )
 
-    static let testValue = PlusClient(
+    static let testValue: PlusClient = PlusClient(
         isOwned: { false },
         data: { PlusData() },
         update: { _ in },
@@ -64,7 +64,7 @@ extension PlusClient: DependencyKey {
         purchase: { .cancelled },
         restore: { false }
     )
-    static let previewValue = testValue
+    static let previewValue: PlusClient = testValue
 }
 
 extension DependencyValues {
@@ -91,23 +91,30 @@ enum PlusPurchases {
         }
     }
 
-    static func product() async throws -> Product {
+    static func product(_ productID: String = productID) async throws -> Product {
         guard let product = try await Product.products(for: [productID]).first else { throw Unavailable() }
         return product
     }
 
     @MainActor
     static func purchase() async throws -> PlusClient.PurchaseResult {
+        let result = try await buy(productID)
+        if result == .bought { PlusSync.shared.setOwned(true) }
+        return result
+    }
+
+    /// Buys Plus or a tip. Only Plus unlocks anything.
+    @MainActor
+    static func buy(_ productID: String) async throws -> PlusClient.PurchaseResult {
 #if os(iOS)
         // Apple's payment sheet has to know which window to appear in.
         let scenes = UIApplication.shared.connectedScenes
         guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else {
             throw Unavailable()
         }
-        switch try await product().purchase(confirmIn: scene) {
+        switch try await product(productID).purchase(confirmIn: scene) {
         case let .success(.verified(transaction)):
             await transaction.finish()
-            PlusSync.shared.setOwned(true)
             return .bought
         case .success(.unverified):
             throw Unavailable()

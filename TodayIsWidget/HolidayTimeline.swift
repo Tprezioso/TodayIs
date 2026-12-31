@@ -25,7 +25,7 @@ struct TodayIsTimelineProvider: TimelineProvider {
     }
 
     private func entry(for date: Date) -> TodayIsTimelineEntry {
-        TodayIsTimelineEntry(date: date, holidays: HolidayStore.bundled.holidays(on: date))
+        TodayIsTimelineEntry(date: date, holidays: HolidayStore.current.holidays(on: date))
     }
 }
 

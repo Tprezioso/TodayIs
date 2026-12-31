@@ -1,0 +1,27 @@
+{
+  "identifier": "7D150001",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "4.99",
+      "familyShareable": true,
+      "internalID": "7D150002",
+      "localizations": [
+        {
+          "description": "Your own holidays, countdowns and more",
+          "displayName": "Today Is Plus",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.Swifttom.TodayIs.Plus",
+      "referenceName": "Today Is Plus",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {},
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

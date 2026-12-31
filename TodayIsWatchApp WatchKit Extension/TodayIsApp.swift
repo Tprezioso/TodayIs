@@ -12,6 +12,7 @@ struct TodayIsApp: App {
     init() {
         ReminderTapDelegate.shared.install()
         ScrapbookSync.shared.start()
+        PlusSync.shared.start()
     }
 
     var body: some Scene {

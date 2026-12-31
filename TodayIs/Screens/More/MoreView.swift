@@ -13,6 +13,12 @@ struct MoreView: View {
 
     var body: some View {
         List {
+            NavigationLink("Today Is Plus") {
+                PlusView(store: Store(initialState: PlusFeature.State()) { PlusFeature() })
+            }
+            NavigationLink("My Holidays") {
+                CustomHolidaysView(store: Store(initialState: CustomHolidaysFeature.State()) { CustomHolidaysFeature() })
+            }
             NavigationLink("Morning Reminder", destination: ReminderView(store: reminderStore))
             NavigationLink("Change Icon", destination: IconView())
             NavigationLink("Developer", destination: DeveloperView())

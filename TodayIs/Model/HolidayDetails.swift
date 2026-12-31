@@ -17,7 +17,7 @@ struct HolidayDetails: Equatable {
     /// The next few times after `date`.
     var later: [Date]
 
-    init(holiday: Holiday, now: Date = Date(), calendar: Calendar = .localGregorian, store: HolidayStore = .bundled) {
+    init(holiday: Holiday, now: Date = Date(), calendar: Calendar = .localGregorian, store: HolidayStore = .current) {
         let dates = holiday.date.upcoming(4, from: now, calendar: calendar)
         date = dates.first ?? now
         later = Array(dates.dropFirst())

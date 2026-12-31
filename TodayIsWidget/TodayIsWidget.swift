@@ -62,7 +62,6 @@ struct TodayIsWidgetEntryView : View {
     }
 }
 
-@main
 struct TodayIsWidget: Widget {
     let kind: String = "TodayIsWidget"
     

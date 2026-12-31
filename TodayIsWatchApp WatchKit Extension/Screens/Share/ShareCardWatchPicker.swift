@@ -12,9 +12,12 @@ struct ShareCardWatchPicker: View {
     let date: Date
 
     @Shared(.shareCardStyle) private var savedStyle
+    @Dependency(\.plusClient) private var plusClient
 
     var body: some View {
-        let styles = ShareCardStyle.available(for: holiday)
+        // Plus is bought on the iPhone, so the watch only shows what can be used.
+        let isOwned = plusClient.isOwned()
+        let styles = ShareCardStyle.available(for: holiday).filter { isOwned || !$0.isPlus }
         let style = styles.contains(savedStyle) ? savedStyle : .classic
         let card = ShareCard(holiday: holiday, date: date, style: style)
 

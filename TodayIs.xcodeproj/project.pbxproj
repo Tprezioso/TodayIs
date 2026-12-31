@@ -10,19 +10,6 @@
 		550714E72630E2FD0036DE22 /* NationalDayLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550714E62630E2FD0036DE22 /* NationalDayLogo.swift */; };
 		550FDB6B267AA596000A211C /* Blue@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 550FDB6A267AA596000A211C /* Blue@2x.png */; };
 		550FDB6D267AA59D000A211C /* Blue@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 550FDB6C267AA59D000A211C /* Blue@3x.png */; };
-		552917DE2F57DE9300AD317B /* DatabaseSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 552917DD2F57DE9300AD317B /* DatabaseSchema.swift */; };
-		552917DF2F57DE9300AD317B /* DatabaseSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 552917DD2F57DE9300AD317B /* DatabaseSchema.swift */; };
-		552917E02F57DE9300AD317B /* DatabaseSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 552917DD2F57DE9300AD317B /* DatabaseSchema.swift */; };
-		552917E52F57E1C900AD317B /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = 552917E42F57E1C900AD317B /* SQLiteData */; };
-		552917E72F57E1D200AD317B /* StructuredQueries in Frameworks */ = {isa = PBXBuildFile; productRef = 552917E62F57E1D200AD317B /* StructuredQueries */; };
-		552917E92F57E1D900AD317B /* Tagged in Frameworks */ = {isa = PBXBuildFile; productRef = 552917E82F57E1D900AD317B /* Tagged */; };
-		552917EB2F586BE400AD317B /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = 552917EA2F586BE400AD317B /* SQLiteData */; };
-		552917ED2F586C5500AD317B /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = 552917EC2F586C5500AD317B /* SQLiteData */; };
-		552917EF2F586C5C00AD317B /* StructuredQueries in Frameworks */ = {isa = PBXBuildFile; productRef = 552917EE2F586C5C00AD317B /* StructuredQueries */; };
-		552917F12F586C6900AD317B /* StructuredQueries in Frameworks */ = {isa = PBXBuildFile; productRef = 552917F02F586C6900AD317B /* StructuredQueries */; };
-		552917F32F586C9300AD317B /* Tagged in Frameworks */ = {isa = PBXBuildFile; productRef = 552917F22F586C9300AD317B /* Tagged */; };
-		552917F52F586CA800AD317B /* Tagged in Frameworks */ = {isa = PBXBuildFile; productRef = 552917F42F586CA800AD317B /* Tagged */; };
-		5536458E28D891CA00A8F646 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 5574D0C528D62DCD008A8936 /* SwiftSoup */; };
 		553C68C0268277FB00367E0C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 553C68BF268277FB00367E0C /* WidgetKit.framework */; };
 		553C68C2268277FB00367E0C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 553C68C1268277FB00367E0C /* SwiftUI.framework */; };
 		553C68C5268277FB00367E0C /* TodayIsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 553C68C4268277FB00367E0C /* TodayIsWidget.swift */; };
@@ -30,8 +17,6 @@
 		553C68CA268277FC00367E0C /* TodayIsWidget.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = 553C68C6268277FB00367E0C /* TodayIsWidget.intentdefinition */; };
 		553C68CB268277FC00367E0C /* TodayIsWidget.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = 553C68C6268277FB00367E0C /* TodayIsWidget.intentdefinition */; };
 		553C68CE268277FC00367E0C /* TodayIsWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 553C68BD268277FB00367E0C /* TodayIsWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		553C68D62682845F00367E0C /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 553C68D52682845F00367E0C /* SwiftSoup */; };
-		553ED5A826225A2A000D5757 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 553ED5A726225A2A000D5757 /* SwiftSoup */; };
 		553ED5AC26226C0B000D5757 /* Holiday.swift in Sources */ = {isa = PBXBuildFile; fileRef = 553ED5AB26226C0B000D5757 /* Holiday.swift */; };
 		556C965A26FBADF500978D09 /* TIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556C965926FBADF500978D09 /* TIError.swift */; };
 		556C965C26FBAE0B00978D09 /* Alert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556C965B26FBAE0B00978D09 /* Alert.swift */; };
@@ -90,6 +75,13 @@
 		55F69BF52B2CA2310054F3B8 /* HolidayClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5593A01A2AE1D761008FCE1A /* HolidayClient.swift */; };
 		55F69BF72B2CA6BE0054F3B8 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 55F69BF62B2CA6BE0054F3B8 /* ComposableArchitecture */; };
 		55F69BF92B3108D80054F3B8 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 55F69BF82B3108D80054F3B8 /* ComposableArchitecture */; };
+		7D1500000000000000000010 /* HolidayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000001 /* HolidayStore.swift */; };
+		7D1500000000000000000011 /* HolidayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000001 /* HolidayStore.swift */; };
+		7D1500000000000000000012 /* HolidayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000001 /* HolidayStore.swift */; };
+		7D1500000000000000000020 /* holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000002 /* holidays.json */; };
+		7D1500000000000000000021 /* holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000002 /* holidays.json */; };
+		7D1500000000000000000022 /* holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000002 /* holidays.json */; };
+		7D1500000000000000000030 /* HolidayStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000003 /* HolidayStoreTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -106,6 +98,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 55A32EC426EBE5B700E8B853;
 			remoteInfo = "TodayIsWatchApp WatchKit App";
+		};
+		7D1500000000000000000006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 558A54E025F6A4C9003E1072 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 558A54E725F6A4C9003E1072;
+			remoteInfo = TodayIs;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -138,7 +137,6 @@
 		550714E62630E2FD0036DE22 /* NationalDayLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NationalDayLogo.swift; sourceTree = "<group>"; };
 		550FDB6A267AA596000A211C /* Blue@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Blue@2x.png"; sourceTree = "<group>"; };
 		550FDB6C267AA59D000A211C /* Blue@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Blue@3x.png"; sourceTree = "<group>"; };
-		552917DD2F57DE9300AD317B /* DatabaseSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseSchema.swift; sourceTree = "<group>"; };
 		553C68BD268277FB00367E0C /* TodayIsWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TodayIsWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		553C68BF268277FB00367E0C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		553C68C1268277FB00367E0C /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -201,6 +199,10 @@
 		55E5622F266C4EAB006F77C8 /* EmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyState.swift; sourceTree = "<group>"; };
 		55E56237266C5109006F77C8 /* NationalHolidayLinkLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NationalHolidayLinkLogo.swift; sourceTree = "<group>"; };
 		55E77C1C262C99E4000AF1BD /* TIButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIButton.swift; sourceTree = "<group>"; };
+		7D1500000000000000000001 /* HolidayStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayStore.swift; sourceTree = "<group>"; };
+		7D1500000000000000000002 /* holidays.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = holidays.json; sourceTree = "<group>"; };
+		7D1500000000000000000003 /* HolidayStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayStoreTests.swift; sourceTree = "<group>"; };
+		7D1500000000000000000004 /* TodayIsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TodayIsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -210,11 +212,7 @@
 			files = (
 				553C68C2268277FB00367E0C /* SwiftUI.framework in Frameworks */,
 				553C68C0268277FB00367E0C /* WidgetKit.framework in Frameworks */,
-				552917F12F586C6900AD317B /* StructuredQueries in Frameworks */,
-				552917EB2F586BE400AD317B /* SQLiteData in Frameworks */,
 				55F69BF72B2CA6BE0054F3B8 /* ComposableArchitecture in Frameworks */,
-				553C68D62682845F00367E0C /* SwiftSoup in Frameworks */,
-				552917F32F586C9300AD317B /* Tagged in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -223,12 +221,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				55E1FF6F26350576007FA5CB /* SwiftUIRefresh in Frameworks */,
-				553ED5A826225A2A000D5757 /* SwiftSoup in Frameworks */,
-				552917E72F57E1D200AD317B /* StructuredQueries in Frameworks */,
-				552917E52F57E1C900AD317B /* SQLiteData in Frameworks */,
 				5593A0192AE0B1B7008FCE1A /* ComposableArchitecture in Frameworks */,
 				55E5621B26684839006F77C8 /* Purchases in Frameworks */,
-				552917E92F57E1D900AD317B /* Tagged in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -236,10 +230,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				552917F52F586CA800AD317B /* Tagged in Frameworks */,
-				552917EF2F586C5C00AD317B /* StructuredQueries in Frameworks */,
-				5536458E28D891CA00A8F646 /* SwiftSoup in Frameworks */,
-				552917ED2F586C5500AD317B /* SQLiteData in Frameworks */,
 				55F69BF92B3108D80054F3B8 /* ComposableArchitecture in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -287,8 +277,9 @@
 			isa = PBXGroup;
 			children = (
 				553ED5AB26226C0B000D5757 /* Holiday.swift */,
+				7D1500000000000000000001 /* HolidayStore.swift */,
+				7D1500000000000000000002 /* holidays.json */,
 				557AED092628F50E009B6FCD /* RemoteImage.swift */,
-				552917DD2F57DE9300AD317B /* DatabaseSchema.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -338,6 +329,7 @@
 		558A54DF25F6A4C9003E1072 = {
 			isa = PBXGroup;
 			children = (
+				7D1500000000000000000005 /* TodayIsTests */,
 				558A54EA25F6A4C9003E1072 /* TodayIs */,
 				553C68C3268277FB00367E0C /* TodayIsWidget */,
 				55A32EC926EBE5B700E8B853 /* TodayIsWatchApp WatchKit App */,
@@ -350,6 +342,7 @@
 		558A54E925F6A4C9003E1072 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				7D1500000000000000000004 /* TodayIsTests.xctest */,
 				558A54E825F6A4C9003E1072 /* TodayIs.app */,
 				553C68BD268277FB00367E0C /* TodayIsWidgetExtension.appex */,
 				55A32EC226EBE5B700E8B853 /* TodayIsWatchApp.app */,
@@ -583,6 +576,14 @@
 			path = Buttons;
 			sourceTree = "<group>";
 		};
+		7D1500000000000000000005 /* TodayIsTests */ = {
+			isa = PBXGroup;
+			children = (
+				7D1500000000000000000003 /* HolidayStoreTests.swift */,
+			);
+			path = TodayIsTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -600,11 +601,7 @@
 			);
 			name = TodayIsWidgetExtension;
 			packageProductDependencies = (
-				553C68D52682845F00367E0C /* SwiftSoup */,
 				55F69BF62B2CA6BE0054F3B8 /* ComposableArchitecture */,
-				552917EA2F586BE400AD317B /* SQLiteData */,
-				552917F02F586C6900AD317B /* StructuredQueries */,
-				552917F22F586C9300AD317B /* Tagged */,
 			);
 			productName = TodayIsWidgetExtension;
 			productReference = 553C68BD268277FB00367E0C /* TodayIsWidgetExtension.appex */;
@@ -626,13 +623,9 @@
 			);
 			name = TodayIs;
 			packageProductDependencies = (
-				553ED5A726225A2A000D5757 /* SwiftSoup */,
 				55E1FF6E26350576007FA5CB /* SwiftUIRefresh */,
 				55E5621A26684839006F77C8 /* Purchases */,
 				5593A0182AE0B1B7008FCE1A /* ComposableArchitecture */,
-				552917E42F57E1C900AD317B /* SQLiteData */,
-				552917E62F57E1D200AD317B /* StructuredQueries */,
-				552917E82F57E1D900AD317B /* Tagged */,
 			);
 			productName = TodayIs;
 			productReference = 558A54E825F6A4C9003E1072 /* TodayIs.app */;
@@ -669,15 +662,27 @@
 			);
 			name = "TodayIsWatchApp WatchKit App";
 			packageProductDependencies = (
-				5574D0C528D62DCD008A8936 /* SwiftSoup */,
 				55F69BF82B3108D80054F3B8 /* ComposableArchitecture */,
-				552917EC2F586C5500AD317B /* SQLiteData */,
-				552917EE2F586C5C00AD317B /* StructuredQueries */,
-				552917F42F586CA800AD317B /* Tagged */,
 			);
 			productName = "TodayIsWatchApp WatchKit App";
 			productReference = 55A32EC526EBE5B700E8B853 /* TodayIsWatchApp WatchKit App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		7D1500000000000000000009 /* TodayIsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D150000000000000000000C /* Build configuration list for PBXNativeTarget "TodayIsTests" */;
+			buildPhases = (
+				7D1500000000000000000008 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D1500000000000000000007 /* PBXTargetDependency */,
+			);
+			name = TodayIsTests;
+			productName = TodayIsTests;
+			productReference = 7D1500000000000000000004 /* TodayIsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -712,13 +717,9 @@
 			);
 			mainGroup = 558A54DF25F6A4C9003E1072;
 			packageReferences = (
-				553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
 				55E1FF6D26350576007FA5CB /* XCRemoteSwiftPackageReference "SwiftUIRefresh" */,
 				55E5621926684839006F77C8 /* XCRemoteSwiftPackageReference "purchases-ios" */,
 				5593A0152ADF6CD1008FCE1A /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
-				552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */,
-				552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */,
-				552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */,
 			);
 			productRefGroup = 558A54E925F6A4C9003E1072 /* Products */;
 			projectDirPath = "";
@@ -728,6 +729,7 @@
 				553C68BC268277FB00367E0C /* TodayIsWidgetExtension */,
 				55A32EC126EBE5B700E8B853 /* TodayIsWatchApp */,
 				55A32EC426EBE5B700E8B853 /* TodayIsWatchApp WatchKit App */,
+				7D1500000000000000000009 /* TodayIsTests */,
 			);
 		};
 /* End PBXProject section */
@@ -737,6 +739,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D1500000000000000000020 /* holidays.json in Resources */,
 				553C68C8268277FC00367E0C /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -745,6 +748,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D1500000000000000000021 /* holidays.json in Resources */,
 				559BC13B2956AC00006013D4 /* Green@2x.png in Resources */,
 				558A54F325F6A4CA003E1072 /* Preview Assets.xcassets in Resources */,
 				558A54F025F6A4CA003E1072 /* Assets.xcassets in Resources */,
@@ -770,6 +774,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D1500000000000000000022 /* holidays.json in Resources */,
 				55A32EE426EBE5B900E8B853 /* Preview Assets.xcassets in Resources */,
 				55A32EE126EBE5B900E8B853 /* Assets.xcassets in Resources */,
 				55A32ECB26EBE5B800E8B853 /* Assets.xcassets in Resources */,
@@ -783,10 +788,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D1500000000000000000010 /* HolidayStore.swift in Sources */,
 				55F69BF32B2CA2160054F3B8 /* Holiday.swift in Sources */,
 				553C68CA268277FC00367E0C /* TodayIsWidget.intentdefinition in Sources */,
 				553C68C5268277FB00367E0C /* TodayIsWidget.swift in Sources */,
-				552917DE2F57DE9300AD317B /* DatabaseSchema.swift in Sources */,
 				55F69BF52B2CA2310054F3B8 /* HolidayClient.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -795,6 +800,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D1500000000000000000011 /* HolidayStore.swift in Sources */,
 				55A624AB2AF1BA2E00E7B686 /* TabBarFeature.swift in Sources */,
 				55E5621D2668488F006F77C8 /* IAPManager.swift in Sources */,
 				55CB530828E8CA15007F545C /* SelectedMonthView.swift in Sources */,
@@ -814,7 +820,6 @@
 				558DE5F22AE8931800E8C581 /* NationalDayDetailFeature.swift in Sources */,
 				55E56230266C4EAB006F77C8 /* EmptyState.swift in Sources */,
 				55E5620F2666B2DB006F77C8 /* Date+Ext.swift in Sources */,
-				552917DF2F57DE9300AD317B /* DatabaseSchema.swift in Sources */,
 				5593A01B2AE1D761008FCE1A /* HolidayClient.swift in Sources */,
 				55E5622A266985EE006F77C8 /* IconNames.swift in Sources */,
 				5593A0172AE0B0F0008FCE1A /* NationalDayListFeature.swift in Sources */,
@@ -831,7 +836,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				552917E02F57DE9300AD317B /* DatabaseSchema.swift in Sources */,
+				7D1500000000000000000012 /* HolidayStore.swift in Sources */,
 				55A32EDB26EBE5B800E8B853 /* NotificationController.swift in Sources */,
 				55A32ED926EBE5B800E8B853 /* HolidayWatchView.swift in Sources */,
 				55F69BF42B2CA2240054F3B8 /* Holiday.swift in Sources */,
@@ -847,6 +852,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7D1500000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1500000000000000000030 /* HolidayStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -859,6 +872,11 @@
 			isa = PBXTargetDependency;
 			target = 55A32EC426EBE5B700E8B853 /* TodayIsWatchApp WatchKit App */;
 			targetProxy = 55A32EC726EBE5B700E8B853 /* PBXContainerItemProxy */;
+		};
+		7D1500000000000000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 558A54E725F6A4C9003E1072 /* TodayIs */;
+			targetProxy = 7D1500000000000000000006 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1167,6 +1185,38 @@
 			};
 			name = Release;
 		};
+		7D150000000000000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TodayIs.app/TodayIs";
+			};
+			name = Debug;
+		};
+		7D150000000000000000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TodayIs.app/TodayIs";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1215,47 +1265,24 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		7D150000000000000000000C /* Build configuration list for PBXNativeTarget "TodayIsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D150000000000000000000A /* Debug */,
+				7D150000000000000000000B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/pointfreeco/sqlite-data/";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.6.0;
-			};
-		};
-		552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/pointfreeco/swift-structured-queries";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.31.0;
-			};
-		};
-		552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/pointfreeco/swift-tagged";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.10.0;
-			};
-		};
-		553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/scinfu/SwiftSoup";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.3.2;
-			};
-		};
 		5593A0152ADF6CD1008FCE1A /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/pointfreeco/swift-composable-architecture.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.2.0;
+				minimumVersion = 1.27.1;
 			};
 		};
 		55E1FF6D26350576007FA5CB /* XCRemoteSwiftPackageReference "SwiftUIRefresh" */ = {
@@ -1277,66 +1304,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		552917E42F57E1C900AD317B /* SQLiteData */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */;
-			productName = SQLiteData;
-		};
-		552917E62F57E1D200AD317B /* StructuredQueries */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */;
-			productName = StructuredQueries;
-		};
-		552917E82F57E1D900AD317B /* Tagged */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */;
-			productName = Tagged;
-		};
-		552917EA2F586BE400AD317B /* SQLiteData */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */;
-			productName = SQLiteData;
-		};
-		552917EC2F586C5500AD317B /* SQLiteData */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */;
-			productName = SQLiteData;
-		};
-		552917EE2F586C5C00AD317B /* StructuredQueries */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */;
-			productName = StructuredQueries;
-		};
-		552917F02F586C6900AD317B /* StructuredQueries */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */;
-			productName = StructuredQueries;
-		};
-		552917F22F586C9300AD317B /* Tagged */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */;
-			productName = Tagged;
-		};
-		552917F42F586CA800AD317B /* Tagged */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */;
-			productName = Tagged;
-		};
-		553C68D52682845F00367E0C /* SwiftSoup */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
-			productName = SwiftSoup;
-		};
-		553ED5A726225A2A000D5757 /* SwiftSoup */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
-			productName = SwiftSoup;
-		};
-		5574D0C528D62DCD008A8936 /* SwiftSoup */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
-			productName = SwiftSoup;
-		};
 		5593A0182AE0B1B7008FCE1A /* ComposableArchitecture */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5593A0152ADF6CD1008FCE1A /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;

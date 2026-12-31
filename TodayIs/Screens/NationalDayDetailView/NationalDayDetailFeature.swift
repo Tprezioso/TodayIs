@@ -11,100 +11,63 @@ import ComposableArchitecture
 @Reducer
 struct NationalDayDomain {
     @ObservableState
-    struct State {
-        init(holiday: Holiday) {
-            self.holiday = holiday
-        }
+    struct State: Equatable {
         var holiday: Holiday
-        var detailHoliday: DetailHoliday?
-        var isLoading = false
     }
 
-    enum Action {
-        case onAppear
-        case receivedDetailHoliday(Result<DetailHoliday, any Error>)
-    }
+    enum Action {}
 
-    @Dependency(\.currentHolidayClient) var currentHolidayClient
     var body: some ReducerOf<Self> {
-        Reduce { state, action in
-            switch action {
-            case .onAppear:
-                state.isLoading = true
-                return .run { [url = state.holiday.url] send in
-                    await send(
-                        .receivedDetailHoliday(
-                            Result {
-                                try await currentHolidayClient.getCurrentHolidayDetail(url)
-                            }
-                        )
-                    )
-                }
-            case let .receivedDetailHoliday(result):
-                state.isLoading = false
-                switch result {
-                case let .success(detailHoliday):
-                    state.detailHoliday = detailHoliday
-                    return .none
-
-                case .failure:
-                    return .none
-                }
-            }
-        }
+        EmptyReducer()
     }
 }
 
 struct NationalDayDetailFeature: View {
     let store: StoreOf<NationalDayDomain>
-    
+
     var body: some View {
         ScrollView {
-            if store.isLoading {
-                ProgressView().controlSize(.large)
-            }
-            AsyncImage(url: URL(string: store.holiday.imageURL ?? "")) { phase in
-                if let image = phase.image {
-                    image
-                        .resizable()
-                        .scaledToFit()
-                        .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                } else if phase.error != nil {
-                    Image(systemName: "PlaceholderImage")
-                } else {
-                    ProgressView().progressViewStyle(.circular)
-                        .controlSize(.large)
-                }
-            }
-            VStack(spacing: 20) {
+            VStack(alignment: .leading, spacing: 20) {
+                HolidayArtwork(holiday: store.holiday)
+                    .frame(height: 200)
+
+                Text(store.holiday.description)
+                    .font(.title3)
+                    .bold()
+
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(store.holiday.holidayDescription ?? "")
-                        .font(.title3)
-                        .bold()
-                        .multilineTextAlignment(.leading)
-                    Text(store.detailHoliday?.description ?? "")
+                    Label("How to Celebrate", systemImage: "party.popper.fill")
                         .font(.headline)
-                        .bold()
+                        .foregroundStyle(Color.accentColor)
+                    Text(store.holiday.celebration)
                 }
-                Link(destination: URL(string: store.holiday.url)!) {
-                    TIButton(title: "Learn More")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 10))
+
+                VStack(spacing: 20) {
+                    if let url = store.holiday.url {
+                        Link(destination: url) {
+                            TIButton(title: "Learn More")
+                        }
+                    }
+                    ShareLink(item: store.holiday.shareText) {
+                        TIButton(title: "Share")
+                    }
                 }
-                ShareLink(item: URL(string: store.holiday.url)!) {
-                    TIButton(title: "Share")
-                }
+                .frame(maxWidth: .infinity)
             }
         }
+        .foregroundStyle(Color.primary)
         .padding(.horizontal)
         .navigationTitle(store.holiday.name)
-        .onAppear {
-            store.send(.onAppear)
-        }
     }
 }
 
 #Preview {
-    NationalDayDetailFeature(store: .init(initialState: .init(holiday: .init(name: "National Pizza Day", month: 2, day: 9, url: "https://nationaltoday.com/national-pizza-day/", holidayDescription: "Celebrate America's favorite food"))) {
-        NationalDayDomain()
-    })
+    NavigationStack {
+        NationalDayDetailFeature(store: .init(initialState: .init(holiday: Holiday.samples[0])) {
+            NationalDayDomain()
+        })
+    }
 }

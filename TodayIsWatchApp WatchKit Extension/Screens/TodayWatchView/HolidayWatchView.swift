@@ -38,7 +38,7 @@ public struct HolidayWatchDomain: Reducer {
             case .onAppear:
                 return .run { [isToday = state.isTodayView] send in
                     let response = try await currentHolidayClient.getCurrentHoliday(isToday)
-                    return await send(.didReceiveHolidays(TaskResult(response)))
+                    await send(.didReceiveHolidays(.success(response)))
                 } catch: { error, send in
                     //TODO: - Handle error
                 }
@@ -83,7 +83,7 @@ struct HolidayWatchView: View {
                             Button {
                                 viewStore.send(.didTapHoliday(holiday))
                             } label: {
-                                Text("\(holiday.name)")
+                                Text("\(holiday.emoji) \(holiday.name)")
                                     .font(.body)
                                     .fontWeight(.semibold)
                             }

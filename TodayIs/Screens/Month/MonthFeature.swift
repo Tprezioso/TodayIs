@@ -19,12 +19,13 @@ struct MonthDomain {
 
        public enum Months: String, Equatable, CaseIterable {
            case january, february, march, april, may, june, july, august, september, october, november, december
+           public var number: Int { Self.allCases.firstIndex(of: self)! + 1 }
            public var description: (month: String, days: Int) {
                 switch self {
                 case .january:
                     return ("January", 31)
                 case .february:
-                    return ("February", 28)
+                    return ("February", 29)
                 case .march:
                     return ("March", 31)
                 case .april:

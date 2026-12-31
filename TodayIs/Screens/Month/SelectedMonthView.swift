@@ -41,7 +41,7 @@ struct SelectedMonthDomain {
                     await send(
                         .didReceiveHolidays(
                             Result {
-                                try await currentHolidayClient.getMonthsHolidays(state.month.rawValue, state.dayNumber)
+                                try await currentHolidayClient.getMonthsHolidays(state.month.number, state.dayNumber)
                             }
                         )
                     )
@@ -81,6 +81,9 @@ struct SelectedMonthView: View {
                 ProgressView().controlSize(.large)
             }
             ScrollView {
+                if store.holidays.isEmpty && !store.isLoading {
+                    EmptyState(message: "No holidays found for this day.")
+                }
                 LazyVStack(spacing: 20) {
                     ForEach(store.holidays, id: \.self) { holiday in
                         Button {

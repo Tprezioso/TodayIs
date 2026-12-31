@@ -8,39 +8,27 @@
 import WidgetKit
 import SwiftUI
 import Intents
-import SwiftSoup
-import ComposableArchitecture
 
 struct TodayIsTimelineProvider: TimelineProvider {
-    @Dependency(\.currentHolidayClient) var currentHolidayClient
     func placeholder(in context: Context) -> TodayIsTimelineEntry {
-        TodayIsTimelineEntry(date: Date(), holidays: [Holiday(name:"Holiday", month: 1, day: 1, url:"")])
+        TodayIsTimelineEntry(date: Date(), holidays: Holiday.samples)
     }
-    
+
     func getSnapshot(in context: Context, completion: @escaping (TodayIsTimelineEntry) -> ()) {
-        let entry = TodayIsTimelineEntry(date: Date(), holidays: [Holiday(name:"Holiday", month: 1, day: 1, url:"")])
-        completion(entry)
+        completion(entry(for: Date()))
     }
-    
+
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
-        Task { @MainActor in
-            var entries: [TodayIsTimelineEntry] = []
-            var entry: TodayIsTimelineEntry
-            let policy: TimelineReloadPolicy = .atEnd
+        // One entry a day for a week, each starting at midnight.
+        let today = Calendar.current.startOfDay(for: Date())
+        let entries = (0..<7)
+            .compactMap { Calendar.current.date(byAdding: .day, value: $0, to: today) }
+            .map(entry(for:))
+        completion(Timeline(entries: entries, policy: .atEnd))
+    }
 
-            do {
-                let holidays = try await currentHolidayClient.getCurrentHoliday(true)
-                entry = TodayIsTimelineEntry(date: Date(), holidays: holidays)
-                print(holidays)
-            } catch {
-                entry = TodayIsTimelineEntry(date: Date(), holidays: [Holiday(name:"Error", month: 1, day: 1, url:"")])
-                print(error)
-            }
-            entries.append(entry)
-
-            let timeline = Timeline(entries: entries, policy: policy)
-            completion(timeline)
-        }
+    private func entry(for date: Date) -> TodayIsTimelineEntry {
+        TodayIsTimelineEntry(date: date, holidays: HolidayStore.bundled.holidays(on: date))
     }
 }
 
@@ -59,11 +47,11 @@ struct TodayIsWidgetEntryView : View {
             switch widgetFamily {
             case .systemSmall:
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("\(Date().formatted(.dateTime.month(.abbreviated).day(.defaultDigits).year(.defaultDigits)))")
+                    Text("\(entry.date.formatted(.dateTime.month(.abbreviated).day(.defaultDigits).year(.defaultDigits)))")
                         .font(.subheadline)
                         .bold()
 
-                    Text(entry.holidays[0].name)
+                    Text(entry.holidays.first.map { "\($0.emoji) \($0.name)" } ?? "Any excuse to celebrate!")
                         .bold()
                         .padding()
                         .overlay(
@@ -75,11 +63,12 @@ struct TodayIsWidgetEntryView : View {
 
             case .systemMedium:
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("\(Date().formatted(.dateTime.month(.abbreviated).day(.defaultDigits).year(.defaultDigits)))")
+                    Text("\(entry.date.formatted(.dateTime.month(.abbreviated).day(.defaultDigits).year(.defaultDigits)))")
                         .font(.subheadline)
                         .bold()
                     ForEach(entry.holidays.prefix(4), id: \.self) { index in
-                        Text(index.name)
+                        Text("\(index.emoji) \(index.name)")
+                            .lineLimit(1)
                             .bold()
                             .padding(.horizontal)
                             .padding(.vertical, 3)
@@ -96,11 +85,11 @@ struct TodayIsWidgetEntryView : View {
 
             @unknown default:
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("\(Date().formatted(.dateTime.month(.abbreviated).day(.defaultDigits).year(.defaultDigits)))")
+                    Text("\(entry.date.formatted(.dateTime.month(.abbreviated).day(.defaultDigits).year(.defaultDigits)))")
                         .font(.subheadline)
                         .bold()
 
-                    Text(entry.holidays[0].name)
+                    Text(entry.holidays.first.map { "\($0.emoji) \($0.name)" } ?? "Any excuse to celebrate!")
                         .bold()
                         .padding()
                         .overlay(
@@ -121,6 +110,7 @@ struct TodayIsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: TodayIsTimelineProvider()) { entry in
             TodayIsWidgetEntryView(entry: entry)
+                .containerBackground(.background, for: .widget)
         }
         .configurationDisplayName("Today Is....")
         .description("This is will show the national holidays for today.")
@@ -130,7 +120,7 @@ struct TodayIsWidget: Widget {
 
 struct TodayIsWidget_Previews: PreviewProvider {
     static var previews: some View {
-        TodayIsWidgetEntryView(entry: TodayIsTimelineEntry(date: Date(), holidays: [Holiday(name:"Test", month: 1, day: 1, url:"")]))
+        TodayIsWidgetEntryView(entry: TodayIsTimelineEntry(date: Date(), holidays: Holiday.samples))
             .previewContext(WidgetPreviewContext(family: .systemSmall))
     }
 }

@@ -9,12 +9,16 @@ import SwiftUI
 
 @main
 struct TodayIsApp: App {
-    @SceneBuilder var body: some Scene {
+    init() {
+        ReminderTapDelegate.shared.install()
+        ScrapbookSync.shared.start()
+    }
+
+    var body: some Scene {
         WindowGroup {
             TabBarWatchView(store: .init(initialState: .init()) {
                 TabBarFeature()
             })
         }
-        WKNotificationScene(controller: NotificationController.self, category: "myCategory")
     }
 }

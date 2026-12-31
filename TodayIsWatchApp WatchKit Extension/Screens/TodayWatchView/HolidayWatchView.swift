@@ -1,130 +1,86 @@
 //
-//  TodayWatchView.swift
+//  HolidayWatchView.swift
 //  TodayIsWatchApp WatchKit Extension
 //
 //  Created by Thomas Prezioso Jr on 9/10/21.
 //
 
-import SwiftUI
 import ComposableArchitecture
+import SwiftUI
 
-public struct HolidayWatchDomain: Reducer {
-    public struct State: Equatable {
-        init(isTodayView: Bool = true) {
-            self.isTodayView = isTodayView
-        }
-        var holidays = [Holiday]()
-        var isTodayView: Bool
-        @BindingState var isLoading = false
-        @PresentationState var holidayDetailState: HolidayDetailDomain.State?
-    }
-
-    public enum Action: Equatable, BindableAction {
-        case binding(BindingAction<State>)
-        case onAppear
-        case didReceiveHolidays(TaskResult<[Holiday]>)
-        case holidayDetail(PresentationAction<HolidayDetailDomain.Action>)
-        case didTapHoliday(Holiday)
-    }
-
-    @Dependency(\.currentHolidayClient) var currentHolidayClient
-    public var body: some ReducerOf<Self> {
-        BindingReducer()
-        Reduce { state, action in
-            switch action {
-            case .binding:
-                return .none
-
-            case .onAppear:
-                return .run { [isToday = state.isTodayView] send in
-                    let response = try await currentHolidayClient.getCurrentHoliday(isToday)
-                    await send(.didReceiveHolidays(.success(response)))
-                } catch: { error, send in
-                    //TODO: - Handle error
-                }
-
-            case let .didReceiveHolidays(response):
-                switch response {
-                case let .success(holidays):
-                    state.isLoading = false
-                    state.holidays = holidays
-                    return .none
-
-                case .failure:
-                    state.isLoading = false
-                    return .none
-
-                }
-                
-            case let .didTapHoliday(holiday):
-                state.holidayDetailState = .init(holiday: holiday)
-                return .none
-
-            case .holidayDetail:
-                return .none
-            }
-        }
-        .ifLet(\.$holidayDetailState, action: /Action.holidayDetail) {
-            HolidayDetailDomain()
-        }
-    }
-}
-
+/// Today's or tomorrow's holidays.
 struct HolidayWatchView: View {
-    let store: StoreOf<HolidayWatchDomain>
-    @Environment(\.scenePhase) var scenePhase
-    
+    @Bindable var store: StoreOf<NationalDayListDomain>
+    @Environment(\.scenePhase) private var scenePhase
+
     var body: some View {
-        WithViewStore(store, observe: { $0 }) { viewStore in
-            ZStack {
-                VStack {
-                    if !viewStore.holidays.isEmpty {
-                        List(viewStore.holidays) { holiday in
-                            Button {
-                                viewStore.send(.didTapHoliday(holiday))
-                            } label: {
-                                Text("\(holiday.emoji) \(holiday.name)")
-                                    .font(.body)
-                                    .fontWeight(.semibold)
-                            }
-                        }
-                    } else {
-                        EmptyState(message: "There was an issue loading Today's Holidays!\n Try again later")
-                    }
-                }
-                .onChange(of: scenePhase) { newPhase in
-                    if newPhase == .inactive {
-                        print("Inactive")
-                    } else if newPhase == .active {
-                        viewStore.send(.onAppear)
-                    } else if newPhase == .background {
-                        print("Background")
-                    }
-                }
-                .navigationTitle("Today Is....")
-//                .alert(item: $viewModel.alertItem) { alertItem in
-//                    Alert.init(title: alertItem.title, message: alertItem.message, dismissButton: alertItem.dismissButton)
-//                }
-                .onAppear {
-                    viewStore.send(.onAppear)
-                }
-                if viewStore.isLoading {
-                    ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle(tint: .gray))
-                        .scaleEffect(2, anchor: .center)
-                }
+        HolidayWatchList(holidays: store.holidays, isLoading: store.isLoading) {
+            store.send(.didTapHoliday($0))
+        }
+        .navigationTitle(store.isTodayView ? "Today" : "Tomorrow")
+        .onAppear { store.send(.onAppear) }
+        .onChange(of: scenePhase) {
+            // The day may have changed since the app was last open.
+            if scenePhase == .active { store.send(.onAppear) }
+        }
+        .navigationDestination(
+            item: $store.scope(state: \.nationalDayDetailState, action: \.nationalDayDetail)
+        ) { store in
+            HolidayWatchDetailView(store: store)
+        }
+    }
+}
+
+struct HolidayWatchList: View {
+    let holidays: [Holiday]
+    let isLoading: Bool
+    let onTap: (Holiday) -> Void
+
+    var body: some View {
+        List(holidays) { holiday in
+            Button {
+                onTap(holiday)
+            } label: {
+                HolidayWatchRow(holiday: holiday)
             }
-            .navigationDestination(store: self.store.scope(state: \.$holidayDetailState, action: { .holidayDetail($0) })) { store in
-                HolidayWatchDetailView(store: store)
+            .listRowBackground(RoundedRectangle(cornerRadius: 14).fill(holiday.gradient))
+        }
+        .overlay {
+            if holidays.isEmpty && !isLoading {
+                EmptyState(message: "No holidays found for this day.")
             }
         }
     }
 }
 
-struct TodayWatchView_Previews: PreviewProvider {
-    static var previews: some View {
+struct HolidayWatchRow: View {
+    let holiday: Holiday
+    var detail: String?
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(holiday.emoji)
+                .font(.title2)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(holiday.name)
+                    .font(.headline)
+                if let detail {
+                    Text(detail)
+                        .font(.caption2)
+                        .opacity(0.85)
+                }
+            }
+        }
+        .foregroundStyle(.white)
+        .padding(.vertical, 6)
+    }
+}
+
+#Preview {
+    NavigationStack {
         HolidayWatchView(store: .init(initialState: .init()) {
-            HolidayWatchDomain()
+            NationalDayListDomain()
         })
     }
 }

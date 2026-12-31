@@ -4,8 +4,10 @@
 //
 
 import ComposableArchitecture
+#if os(iOS)
 import StoreKit
 import UIKit
+#endif
 
 /// Asks for an App Store rating. iOS decides whether the question really appears.
 struct ReviewClient: Sendable {
@@ -16,6 +18,7 @@ struct ReviewClient: Sendable {
 }
 
 extension ReviewClient: DependencyKey {
+#if os(iOS)
     static let liveValue = ReviewClient {
         await MainActor.run {
             let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
@@ -23,6 +26,10 @@ extension ReviewClient: DependencyKey {
             AppStore.requestReview(in: scene)
         }
     }
+#else
+    // Apps on Apple Watch can't ask for a rating.
+    static let liveValue = ReviewClient {}
+#endif
 
     static let previewValue = ReviewClient {}
     static let testValue = ReviewClient { reportIssue("ReviewClient.request was not expected") }

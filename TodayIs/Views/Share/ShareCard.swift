@@ -3,6 +3,7 @@
 //  TodayIs
 //
 
+import ComposableArchitecture
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -16,6 +17,11 @@ enum ShareCardStyle: String, CaseIterable, Identifiable {
     static func available(for holiday: Holiday) -> [Self] {
         holiday.isSolemn == true ? allCases.filter { $0 != .confetti } : allCases
     }
+}
+
+extension SharedKey where Self == AppStorageKey<ShareCardStyle>.Default {
+    /// The style used last time.
+    static var shareCardStyle: Self { Self[.appStorage("shareCardStyle"), default: .classic] }
 }
 
 /// Renders the card only when someone picks where to share it.
@@ -64,6 +70,21 @@ struct ShareCardView: View {
         // The picture should look the same whatever the sender's settings are.
         .dynamicTypeSize(.large)
         .environment(\.colorScheme, .light)
+    }
+}
+
+/// The card drawn at a smaller size, for previews.
+struct ScaledCard: View {
+    let card: ShareCard
+    let width: CGFloat
+
+    var body: some View {
+        let scale = max(width, 1) / ShareCard.size.width
+        ShareCardView(card: card)
+            .scaleEffect(scale, anchor: .topLeading)
+            .frame(width: ShareCard.size.width * scale, height: ShareCard.size.height * scale, alignment: .topLeading)
+            // The poster's rays reach past its edges, and would take its neighbours' taps.
+            .allowsHitTesting(false)
     }
 }
 

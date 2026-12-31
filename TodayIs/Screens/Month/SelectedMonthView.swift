@@ -8,69 +8,6 @@
 import SwiftUI
 import ComposableArchitecture
 
-@Reducer
-struct SelectedMonthDomain {
-    @ObservableState
-    struct State {
-        init(dayNumber: Int, month: MonthDomain.State.Months) {
-            self.dayNumber = dayNumber
-            self.month = month
-        }
-
-        var isLoading = false
-        var dayNumber: Int
-        var month: MonthDomain.State.Months
-        var holidays = [Holiday]()
-        @Presents var nationalDayDetailState: NationalDayDomain.State?
-    }
-
-    enum Action {
-        case onAppear
-        case didReceiveHolidays(Result<[Holiday], any Error>)
-        case nationalDayDetail(PresentationAction<NationalDayDomain.Action>)
-        case didTapHoliday(Holiday)
-    }
-
-    @Dependency(\.currentHolidayClient) var currentHolidayClient
-    var body: some ReducerOf<Self> {
-        Reduce { state, action in
-            switch action {
-            case .onAppear:
-                state.isLoading = true
-                return .run { [state] send in
-                    await send(
-                        .didReceiveHolidays(
-                            Result {
-                                try await currentHolidayClient.getMonthsHolidays(state.month.number, state.dayNumber)
-                            }
-                        )
-                    )
-                }
-            case let .didReceiveHolidays(result):
-                state.isLoading = false
-                switch result {
-                case let .success(holidays):
-                    state.holidays = holidays
-                    return .none
-
-                case .failure:
-                    return .none
-                }
-                
-            case .nationalDayDetail:
-                return .none
-
-            case let .didTapHoliday(holiday):
-                state.nationalDayDetailState = .init(holiday: holiday)
-                return .none
-            }
-        }
-        .ifLet(\.$nationalDayDetailState, action: \.nationalDayDetail) {
-            NationalDayDomain()
-        }
-    }
-}
-
 struct SelectedMonthView: View {
     @Bindable var store: StoreOf<SelectedMonthDomain>
     @Environment(\.scenePhase) private var scenePhase

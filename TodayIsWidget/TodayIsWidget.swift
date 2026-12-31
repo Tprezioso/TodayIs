@@ -9,34 +9,6 @@ import WidgetKit
 import SwiftUI
 import Intents
 
-struct TodayIsTimelineProvider: TimelineProvider {
-    func placeholder(in context: Context) -> TodayIsTimelineEntry {
-        TodayIsTimelineEntry(date: Date(), holidays: Holiday.samples)
-    }
-
-    func getSnapshot(in context: Context, completion: @escaping (TodayIsTimelineEntry) -> ()) {
-        completion(entry(for: Date()))
-    }
-
-    func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
-        // One entry a day for a week, each starting at midnight.
-        let today = Calendar.current.startOfDay(for: Date())
-        let entries = (0..<7)
-            .compactMap { Calendar.current.date(byAdding: .day, value: $0, to: today) }
-            .map(entry(for:))
-        completion(Timeline(entries: entries, policy: .atEnd))
-    }
-
-    private func entry(for date: Date) -> TodayIsTimelineEntry {
-        TodayIsTimelineEntry(date: date, holidays: HolidayStore.bundled.holidays(on: date))
-    }
-}
-
-struct TodayIsTimelineEntry: TimelineEntry {
-    let date: Date
-    let holidays: [Holiday]
-}
-
 struct TodayIsWidgetEntryView : View {
     var entry: TodayIsTimelineProvider.Entry
     @Environment(\.widgetFamily) var widgetFamily
@@ -82,39 +54,12 @@ struct TodayIsWidgetEntryView : View {
                     }
                 }
                 
-            case .accessoryRectangular:
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("\(first?.emoji ?? "🎉") Today Is")
-                        .font(.caption)
-                        .bold()
-                        .widgetAccentable()
-                    Text(first?.name ?? "Any excuse to celebrate!")
-                        .font(.headline)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.75)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            case .accessoryCircular:
-                ZStack {
-                    AccessoryWidgetBackground()
-                    Text(first?.emoji ?? "🎉")
-                        .font(.system(size: 34))
-                }
-                .accessibilityElement()
-                .accessibilityLabel(first?.name ?? "Any excuse to celebrate!")
-
-            case .accessoryInline:
-                Text(first.map { "\($0.emoji) \($0.name)" } ?? "Any excuse to celebrate!")
-
             default:
-                EmptyView()
+                AccessoryHolidayView(holiday: entry.holidays.first)
             }
         }
         .widgetURL(URL(string: "todayis://today"))
     }
-
-    private var first: Holiday? { entry.holidays.first }
 }
 
 @main

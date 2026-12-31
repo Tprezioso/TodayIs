@@ -62,21 +62,7 @@ extension ReminderClient: DependencyKey {
         requestPermission: {
             (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
         },
-        replaceAll: { reminders in
-            let center = UNUserNotificationCenter.current()
-            // This app only ever schedules holiday reminders.
-            center.removeAllPendingNotificationRequests()
-            for reminder in reminders {
-                let content = UNMutableNotificationContent()
-                content.title = reminder.title
-                content.body = reminder.body
-                content.sound = .default
-                let trigger = UNCalendarNotificationTrigger(dateMatching: reminder.date, repeats: false)
-                try? await center.add(
-                    UNNotificationRequest(identifier: reminder.id, content: content, trigger: trigger)
-                )
-            }
-        },
+        replaceAll: { ReminderScheduler.shared.replaceAll($0) },
         taps: { ReminderTapDelegate.shared.stream }
     )
 
@@ -92,6 +78,48 @@ extension DependencyValues {
     var reminderClient: ReminderClient {
         get { self[ReminderClient.self] }
         set { self[ReminderClient.self] = newValue }
+    }
+}
+
+/// The parts of the notification center the scheduler uses, so tests can stand in for it.
+protocol ReminderCenter {
+    func removeAllPendingNotificationRequests()
+    func removeAllDeliveredNotifications()
+    func add(_ request: UNNotificationRequest, withCompletionHandler: (@Sendable ((any Error)?) -> Void)?)
+}
+
+extension UNUserNotificationCenter: ReminderCenter {}
+
+/// Swaps the whole schedule in one go, so an old schedule can't mix with a new one.
+final class ReminderScheduler: @unchecked Sendable {
+    static let shared = ReminderScheduler(center: UNUserNotificationCenter.current())
+
+    private let center: any ReminderCenter
+    private let lock = NSLock()
+
+    init(center: any ReminderCenter) {
+        self.center = center
+    }
+
+    func replaceAll(_ reminders: [HolidayReminder]) {
+        lock.withLock {
+            // A newer change cancels this one. Running late must not bring the old times back.
+            guard !Task.isCancelled else { return }
+            // This app only ever schedules holiday reminders.
+            center.removeAllPendingNotificationRequests()
+            center.removeAllDeliveredNotifications()
+            for reminder in reminders {
+                let content = UNMutableNotificationContent()
+                content.title = reminder.title
+                content.body = reminder.body
+                content.sound = .default
+                let trigger = UNCalendarNotificationTrigger(dateMatching: reminder.date, repeats: false)
+                center.add(
+                    UNNotificationRequest(identifier: reminder.id, content: content, trigger: trigger),
+                    withCompletionHandler: nil
+                )
+            }
+        }
     }
 }
 

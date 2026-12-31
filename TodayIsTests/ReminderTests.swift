@@ -175,3 +175,56 @@ struct ReminderTapTests {
         }
     }
 }
+
+struct ReminderSchedulerTests {
+    /// Like the real one, adding a request with a known ID replaces it.
+    private final class FakeCenter: ReminderCenter {
+        var pending: [String: DateComponents] = [:]
+        var delivered = ["holiday-2027-2-8"]
+
+        func removeAllPendingNotificationRequests() { pending = [:] }
+        func removeAllDeliveredNotifications() { delivered = [] }
+        func add(_ request: UNNotificationRequest, withCompletionHandler: (@Sendable ((any Error)?) -> Void)?) {
+            pending[request.identifier] = (request.trigger as? UNCalendarNotificationTrigger)?.dateComponents
+        }
+    }
+
+    private func reminders(hour: Int) -> [HolidayReminder] {
+        HolidayReminder.upcoming(from: date(2027, 2, 9, 5), minuteOfDay: hour * 60, calendar: newYork, store: .bundled)
+    }
+
+    @Test func aNewTimeReplacesTheOldOneAndClearsDelivered() {
+        let center = FakeCenter()
+        let scheduler = ReminderScheduler(center: center)
+        scheduler.replaceAll(reminders(hour: 8))
+        scheduler.replaceAll(reminders(hour: 9))
+        #expect(center.pending.count == 60)
+        #expect(center.pending.values.allSatisfy { $0.hour == 9 })
+        #expect(center.delivered.isEmpty)
+    }
+
+    @Test func turningOffLeavesNothing() {
+        let center = FakeCenter()
+        let scheduler = ReminderScheduler(center: center)
+        scheduler.replaceAll(reminders(hour: 8))
+        scheduler.replaceAll([])
+        #expect(center.pending.isEmpty)
+    }
+
+    /// Spinning the time picker starts many changes, each cancelling the one before.
+    @Test func quickChangesEndOnTheLastTime() async {
+        for _ in 1...20 {
+            let center = FakeCenter()
+            let scheduler = ReminderScheduler(center: center)
+            var tasks: [Task<Void, Never>] = []
+            for hour in 6...20 {
+                let batch = reminders(hour: hour)
+                tasks.last?.cancel()
+                tasks.append(Task.detached { scheduler.replaceAll(batch) })
+            }
+            for task in tasks { await task.value }
+            #expect(center.pending.count == 60)
+            #expect(center.pending.values.allSatisfy { $0.hour == 20 })
+        }
+    }
+}

@@ -32,7 +32,7 @@ struct TabBarFeature {
         case reminderPresented(Bool)
         case becameActive
         case listenForReminderTaps
-        case reminderTapped
+        case showToday
     }
 
     @Dependency(\.reminderClient) var reminderClient
@@ -57,11 +57,11 @@ struct TabBarFeature {
             case .listenForReminderTaps:
                 return .run { send in
                     for await _ in reminderClient.taps() {
-                        await send(.reminderTapped)
+                        await send(.showToday)
                     }
                 }
 
-            case .reminderTapped:
+            case .showToday:
                 // Show today's list, whatever was open before.
                 state.selectedTab = .today
                 state.isReminderPresented = false
@@ -191,6 +191,8 @@ struct TabBarFeatureView: View {
             .tint(.red)
         }
         .task { await store.send(.listenForReminderTaps).finish() }
+        // The only link into the app is the one on the widgets.
+        .onOpenURL { _ in store.send(.showToday) }
         .onChange(of: scenePhase, initial: true) {
             if scenePhase == .active { store.send(.becameActive) }
         }

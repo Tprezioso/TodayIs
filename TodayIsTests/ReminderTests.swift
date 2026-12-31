@@ -123,3 +123,18 @@ struct ShareCardTests {
         #expect(ShareCardView(holiday: holiday, year: 2027).dateText == "December 31")
     }
 }
+
+@MainActor
+struct ShowTodayTests {
+    @Test func opensTodaysListFromAnywhere() {
+        var state = TabBarFeature.State()
+        state.selectedTab = .monthly
+        state.isReminderPresented = true
+        state.todayViewTab.nationalDayDetailState = .init(holiday: Holiday.samples[0])
+        let store = Store(initialState: state) { TabBarFeature() }
+        store.send(.showToday)
+        #expect(store.selectedTab == .today)
+        #expect(!store.isReminderPresented)
+        #expect(store.todayViewTab.nationalDayDetailState == nil)
+    }
+}

@@ -129,6 +129,18 @@ struct NationalDayDetailFeature: View {
                     .frame(maxWidth: .infinity)
                 }
 
+                if let fact = store.holiday.fact {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label("Did You Know?", systemImage: "lightbulb.fill")
+                            .font(.headline)
+                            .foregroundStyle(Color.accentColor)
+                        Text(fact)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 10))
+                }
+
                 if !details.others.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Also on This Day")

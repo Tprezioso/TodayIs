@@ -39,6 +39,12 @@ struct HolidayDataTests {
         }
     }
 
+    @Test func factsAreLoadedAndShort() {
+        let facts = store.holidays.compactMap(\.fact)
+        #expect(facts.count >= 100)
+        #expect(facts.allSatisfy { !$0.isEmpty && $0.count <= 140 })
+    }
+
     @Test func movingHolidaysAlwaysResolve() {
         for holiday in store.holidays {
             for year in 2026...2050 {

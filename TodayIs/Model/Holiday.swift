@@ -14,6 +14,8 @@ public struct Holiday: Identifiable, Hashable, Sendable, Codable {
     public var description: String
     /// A fun suggestion for how to celebrate.
     public var celebration: String
+    /// A true story about the day, checked against a source. Only some holidays have one.
+    public var fact: String?
     /// An optional page with more information.
     public var url: URL?
     public var date: HolidayDate

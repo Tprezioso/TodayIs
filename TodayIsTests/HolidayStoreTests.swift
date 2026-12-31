@@ -83,3 +83,55 @@ struct HolidayDateTests {
         #expect(store.holidays(month: 11, day: 25, year: 2027).map(\.id) == ["b", "a"])
     }
 }
+
+@MainActor
+struct HolidayDetailsTests {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/New_York")!
+        return calendar
+    }
+
+    private func date(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0) -> Date {
+        calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour))!
+    }
+
+    private func details(_ id: String, on now: Date) throws -> HolidayDetails {
+        let holiday = try #require(HolidayStore.bundled.holidays.first { $0.id == id })
+        return HolidayDetails(holiday: holiday, now: now, calendar: calendar)
+    }
+
+    @Test func countsDownAcrossTheClockChange() throws {
+        #expect(try details("new-years-eve", on: date(2026, 12, 31, 23)).countdown == "Today")
+        #expect(try details("new-years-eve", on: date(2026, 12, 30, 23)).countdown == "Tomorrow")
+        #expect(try details("eiffel-tower-day", on: date(2027, 3, 1, 12)).countdown == "In 30 days")
+    }
+
+    @Test func aPassedHolidayShowsNextYear() throws {
+        let details = try details("thanksgiving", on: date(2026, 12, 31))
+        #expect(details.date == date(2027, 11, 25))
+        #expect(details.year == 2027)
+        #expect(details.rule == "Fourth Thursday of November")
+    }
+
+    @Test func leapDayOnlyLandsInLeapYears() throws {
+        let details = try details("time-refund-day", on: date(2027, 3, 1))
+        #expect([details.date] + details.later == [2028, 2032, 2036, 2040].map { date($0, 2, 29) })
+    }
+
+    @Test func listsTheOtherHolidays() throws {
+        let details = try details("new-years-eve", on: date(2026, 12, 31))
+        #expect(details.others.count >= 3)
+        #expect(!details.others.contains { $0.id == "new-years-eve" })
+    }
+
+    @Test func movingDatesAreExplained() {
+        #expect(HolidayDate.fixed(month: 1, day: 1).rule == nil)
+        #expect(HolidayDate.weekday(month: 5, weekday: 2, ordinal: -1, offset: 0).rule == "Last Monday of May")
+        #expect(
+            HolidayDate.weekday(month: 11, weekday: 5, ordinal: 4, offset: 1).rule
+                == "The day after the fourth Thursday of November"
+        )
+        #expect(HolidayDate.easter(offset: -47).rule == "47 days before Easter")
+    }
+}

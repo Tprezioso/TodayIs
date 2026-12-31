@@ -80,6 +80,47 @@ public enum HolidayDate: Hashable, Sendable {
         return (calendar.component(.month, from: date), calendar.component(.day, from: date))
     }
 
+    /// The next days this falls on, starting with today. February 29 skips to the next leap year.
+    public func upcoming(_ count: Int, from now: Date, calendar: Calendar) -> [Date] {
+        let today = calendar.startOfDay(for: now)
+        let year = calendar.component(.year, from: today)
+        // Leap years can be 8 years apart.
+        return (year...(year + 8 * count)).lazy.compactMap { year -> Date? in
+            guard let day = monthAndDay(in: year) else { return nil }
+            let parts = DateComponents(year: year, month: day.month, day: day.day)
+            guard
+                let date = calendar.date(from: parts),
+                calendar.component(.day, from: date) == day.day,
+                date >= today
+            else { return nil }
+            return date
+        }
+        .prefix(count)
+        .map { $0 }
+    }
+
+    /// Explains a date that moves, such as "Third Monday of January". Nil for fixed dates.
+    public var rule: String? {
+        switch self {
+        case .fixed:
+            return nil
+        case let .weekday(month, weekday, ordinal, offset):
+            let ordinals = [-1: "last", 1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth"]
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.locale = Locale(identifier: "en_US")
+            let day = "\(ordinals[ordinal] ?? "\(ordinal)th") \(calendar.weekdaySymbols[weekday - 1])"
+                + " of \(calendar.monthSymbols[month - 1])"
+            return offset == 0 ? day.prefix(1).uppercased() + day.dropFirst() : Self.days(offset, from: "the \(day)")
+        case let .easter(offset):
+            return offset == 0 ? "Moves with the spring full moon" : Self.days(offset, from: "Easter")
+        }
+    }
+
+    private static func days(_ offset: Int, from day: String) -> String {
+        let count = abs(offset) == 1 ? "The day" : "\(abs(offset)) days"
+        return "\(count) \(offset < 0 ? "before" : "after") \(day)"
+    }
+
     /// Western Easter, using the anonymous Gregorian algorithm.
     static func easterSunday(in year: Int) -> (month: Int, day: Int) {
         let a = year % 19

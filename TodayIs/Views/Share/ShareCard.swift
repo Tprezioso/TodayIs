@@ -23,7 +23,7 @@ struct ShareCard: Transferable {
     static let size = CGSize(width: 360, height: 450)
 
     let holiday: Holiday
-    let year: Int
+    let date: Date
     var style = ShareCardStyle.classic
 
     static var transferRepresentation: some TransferRepresentation {
@@ -43,13 +43,7 @@ struct ShareCard: Transferable {
         return renderer.uiImage
     }
 
-    var dateText: String {
-        guard let date = holiday.date.monthAndDay(in: year) else { return "" }
-        var calendar = Calendar(identifier: .gregorian)
-        // The holidays are written in English, so the month is too.
-        calendar.locale = Locale(identifier: "en_US")
-        return "\(calendar.monthSymbols[date.month - 1]) \(date.day)"
-    }
+    var dateText: String { HolidayDetails.format(date, "MMMM d") }
 }
 
 /// The picture people send when they share a holiday.
@@ -306,7 +300,7 @@ private struct MinimalCard: View {
     }
 }
 
-#Preview("Classic") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], year: 2027)) }
-#Preview("Poster") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], year: 2027, style: .poster)) }
-#Preview("Confetti") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], year: 2027, style: .confetti)) }
-#Preview("Minimal") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], year: 2027, style: .minimal)) }
+#Preview("Classic") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now)) }
+#Preview("Poster") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .poster)) }
+#Preview("Confetti") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .confetti)) }
+#Preview("Minimal") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .minimal)) }

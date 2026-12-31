@@ -194,7 +194,7 @@ struct NationalDayDetailFeature: View {
             }
         }
         .sheet(isPresented: $isSharing) {
-            ShareCardPicker(holiday: store.holiday, year: details.year)
+            ShareCardPicker(holiday: store.holiday, date: details.date)
                 .tint(.red)
         }
     }

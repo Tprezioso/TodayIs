@@ -34,8 +34,7 @@ public struct HolidayStore: Sendable {
     /// then the rest in the order they appear in the file.
     public func holidays(month: Int, day: Int, year: Int) -> [Holiday] {
         let matches = holidays.filter { holiday in
-            guard let date = holiday.date.monthAndDay(in: year) else { return false }
-            return date.month == month && date.day == day
+            holiday.date.days(in: year).contains { $0.month == month && $0.day == day }
         }
         let isFixed = { (holiday: Holiday) in
             if case .fixed = holiday.date { true } else { false }

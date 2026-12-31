@@ -14,7 +14,7 @@ extension SharedKey where Self == AppStorageKey<ShareCardStyle>.Default {
 /// Previews the card in each style before sharing it.
 struct ShareCardPicker: View {
     let holiday: Holiday
-    let year: Int
+    let date: Date
 
     @Shared(.shareCardStyle) private var savedStyle
     @Environment(\.dismiss) private var dismiss
@@ -22,7 +22,7 @@ struct ShareCardPicker: View {
     var body: some View {
         let styles = ShareCardStyle.available(for: holiday)
         let style = styles.contains(savedStyle) ? savedStyle : .classic
-        let card = ShareCard(holiday: holiday, year: year, style: style)
+        let card = ShareCard(holiday: holiday, date: date, style: style)
 
         NavigationStack {
             VStack(spacing: 20) {
@@ -41,7 +41,7 @@ struct ShareCardPicker: View {
                             withAnimation { $savedStyle.withLock { $0 = option } }
                         } label: {
                             VStack(spacing: 6) {
-                                ScaledCard(card: ShareCard(holiday: holiday, year: year, style: option), width: 64)
+                                ScaledCard(card: ShareCard(holiday: holiday, date: date, style: option), width: 64)
                                     .clipShape(.rect(cornerRadius: 8))
                                     .padding(3)
                                     .overlay {
@@ -97,5 +97,5 @@ private struct ScaledCard: View {
 }
 
 #Preview {
-    ShareCardPicker(holiday: Holiday.samples[0], year: 2027)
+    ShareCardPicker(holiday: Holiday.samples[0], date: .now)
 }

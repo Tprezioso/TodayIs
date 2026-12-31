@@ -3,6 +3,7 @@
 //  TodayIsTests
 //
 
+import Dependencies
 import Foundation
 import Testing
 @testable import TodayIs
@@ -47,8 +48,10 @@ struct HolidayDataTests {
 
     @Test func movingHolidaysAlwaysResolve() {
         for holiday in store.holidays {
+            // Listed dates have to be looked up, so they only go so far.
+            if case .listed = holiday.date { continue }
             for year in 2026...2050 {
-                #expect(holiday.date.monthAndDay(in: year) != nil, "\(holiday.id) \(year)")
+                #expect(!holiday.date.days(in: year).isEmpty, "\(holiday.id) \(year)")
             }
         }
     }
@@ -59,6 +62,15 @@ struct HolidayDataTests {
         ("Memorial Day", 2027, 5, 31), ("Labor Day", 2027, 9, 6),
         ("Election Day", 2027, 11, 2), ("Election Day", 2022, 11, 8),
         ("Mardi Gras", 2027, 2, 9), ("Easter", 2027, 3, 28), ("Easter", 2026, 4, 5),
+        ("Good Friday", 2027, 3, 26), ("Ash Wednesday", 2027, 2, 10), ("Orthodox Easter", 2027, 5, 2),
+        ("Hanukkah Begins", 2027, 12, 25), ("Passover Begins", 2027, 4, 22),
+        ("Rosh Hashanah", 2028, 9, 21), ("Yom Kippur", 2027, 10, 11),
+        ("Lunar New Year", 2027, 2, 6), ("Lunar New Year", 2028, 1, 26),
+        ("Ramadan Begins", 2027, 2, 8), ("Eid al-Fitr", 2027, 3, 9), ("Eid al-Adha", 2028, 5, 5),
+        ("Ramadan Begins", 2030, 1, 5), ("Ramadan Begins", 2030, 12, 26),
+        ("Diwali", 2027, 10, 29), ("Holi", 2027, 3, 22), ("Inauguration Day", 2029, 1, 20),
+        ("Tax Day", 2022, 4, 18), ("Tax Day", 2023, 4, 18), ("Tax Day", 2018, 4, 17),
+        ("Tax Day", 2027, 4, 15), ("Tax Day", 2028, 4, 18), ("Tax Day", 2029, 4, 17),
     ])
     func movingHolidayFallsOn(name: String, year: Int, month: Int, day: Int) {
         #expect(store.holidays(month: month, day: day, year: year).contains { $0.name == name })
@@ -69,6 +81,19 @@ struct HolidayDateTests {
     @Test(arguments: [(2024, 3, 31), (2025, 4, 20), (2026, 4, 5), (2027, 3, 28), (2038, 4, 25)])
     func easter(year: Int, month: Int, day: Int) {
         #expect(HolidayDate.easterSunday(in: year) == (month, day))
+    }
+
+    @Test func everyKindOfDateSurvivesSaving() throws {
+        let dates = Set(HolidayStore.bundled.holidays.map(\.date))
+        #expect(try JSONDecoder().decode(Set<HolidayDate>.self, from: JSONEncoder().encode(dates)) == dates)
+    }
+
+    @Test func aHolidayCanFallTwiceInOneYear() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let start = try #require(calendar.date(from: DateComponents(year: 2030, month: 1, day: 1)))
+        let ramadan = HolidayDate.otherCalendar(.islamic, month: 9, day: 1)
+        #expect(ramadan.upcoming(3, from: start, calendar: calendar).map { calendar.component(.year, from: $0) } == [2030, 2030, 2031])
     }
 
     @Test func todayUsesTheLocalTimeZone() throws {
@@ -139,5 +164,27 @@ struct HolidayDetailsTests {
                 == "The day after the fourth Thursday of November"
         )
         #expect(HolidayDate.easter(offset: -47).rule == "47 days before Easter")
+    }
+}
+
+struct MonthTabTests {
+    private func names(_ month: Int, _ day: Int) async throws -> [String] {
+        try await withDependencies {
+            $0.date.now = try Date("2026-11-26T12:00:00Z", strategy: .iso8601)
+            $0.timeZone = .gmt
+        } operation: {
+            try await HolidayClient.liveValue.getMonthsHolidays(month, day).map(\.name)
+        }
+    }
+
+    @Test func passedDatesShowNextYear() async throws {
+        #expect(try await names(2, 8).contains("Ramadan Begins"))
+        #expect(try await !names(2, 18).contains("Ramadan Begins"))
+        #expect(try await names(11, 25).contains("Thanksgiving"))
+    }
+
+    @Test func todayAndLaterShowThisYear() async throws {
+        #expect(try await names(11, 26).contains("Thanksgiving"))
+        #expect(try await names(12, 5).contains("Hanukkah Begins"))
     }
 }

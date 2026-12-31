@@ -114,14 +114,15 @@ struct ReminderFeatureTests {
 struct ShareCardTests {
     @Test(arguments: ShareCardStyle.allCases)
     func rendersAtFullSize(style: ShareCardStyle) throws {
-        let image = try #require(ShareCard(holiday: Holiday.samples[0], year: 2027, style: style).image())
+        let image = try #require(ShareCard(holiday: Holiday.samples[0], date: .now, style: style).image())
         #expect(image.cgImage?.width == 1080)
         #expect(image.cgImage?.height == 1350)
     }
 
     @Test func showsTheDateInWords() throws {
         let holiday = try #require(HolidayStore.bundled.holidays.first { $0.id == "new-years-eve" })
-        #expect(ShareCard(holiday: holiday, year: 2027).dateText == "December 31")
+        let date = try #require(Calendar.localGregorian.date(from: DateComponents(year: 2027, month: 12, day: 31)))
+        #expect(ShareCard(holiday: holiday, date: date).dateText == "December 31")
     }
 
     @Test func solemnDaysHaveNoConfetti() throws {

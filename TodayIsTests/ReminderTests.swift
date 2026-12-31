@@ -112,15 +112,22 @@ struct ReminderFeatureTests {
 
 @MainActor
 struct ShareCardTests {
-    @Test func rendersAtFullSize() throws {
-        let image = try #require(ShareCard(holiday: Holiday.samples[0], year: 2027).image())
+    @Test(arguments: ShareCardStyle.allCases)
+    func rendersAtFullSize(style: ShareCardStyle) throws {
+        let image = try #require(ShareCard(holiday: Holiday.samples[0], year: 2027, style: style).image())
         #expect(image.cgImage?.width == 1080)
         #expect(image.cgImage?.height == 1350)
     }
 
     @Test func showsTheDateInWords() throws {
         let holiday = try #require(HolidayStore.bundled.holidays.first { $0.id == "new-years-eve" })
-        #expect(ShareCardView(holiday: holiday, year: 2027).dateText == "December 31")
+        #expect(ShareCard(holiday: holiday, year: 2027).dateText == "December 31")
+    }
+
+    @Test func solemnDaysHaveNoConfetti() throws {
+        let holiday = try #require(HolidayStore.bundled.holidays.first { $0.id == "memorial-day" })
+        #expect(ShareCardStyle.available(for: holiday) == [.classic, .poster, .minimal])
+        #expect(ShareCardStyle.available(for: Holiday.samples[0]) == ShareCardStyle.allCases)
     }
 }
 

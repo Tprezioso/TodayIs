@@ -59,6 +59,7 @@ struct NationalDayDomain {
 
 struct NationalDayDetailFeature: View {
     let store: StoreOf<NationalDayDomain>
+    @State private var isSharing = false
 
     var body: some View {
         let details = HolidayDetails(holiday: store.holiday)
@@ -189,14 +190,12 @@ struct NationalDayDetailFeature: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                ShareLink(
-                    item: ShareCard(holiday: store.holiday, year: details.year),
-                    preview: SharePreview(
-                        "\(store.holiday.emoji) \(store.holiday.name)",
-                        image: ShareCard(holiday: store.holiday, year: details.year)
-                    )
-                )
+                Button("Share", systemImage: "square.and.arrow.up") { isSharing = true }
             }
+        }
+        .sheet(isPresented: $isSharing) {
+            ShareCardPicker(holiday: store.holiday, year: details.year)
+                .tint(.red)
         }
     }
 }

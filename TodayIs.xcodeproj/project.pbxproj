@@ -89,6 +89,7 @@
 		7D1500000000000000000094 /* Celebration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000044 /* Celebration.swift */; };
 		7D1500000000000000000095 /* ScrapbookFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000045 /* ScrapbookFeature.swift */; };
 		7D1500000000000000000096 /* ScrapbookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000046 /* ScrapbookTests.swift */; };
+		7D1500000000000000000097 /* ShareCardPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000047 /* ShareCardPicker.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -217,6 +218,7 @@
 		7D1500000000000000000044 /* Celebration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Celebration.swift; path = TodayIs/Model/Celebration.swift; sourceTree = SOURCE_ROOT; };
 		7D1500000000000000000045 /* ScrapbookFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScrapbookFeature.swift; path = TodayIs/Screens/Scrapbook/ScrapbookFeature.swift; sourceTree = SOURCE_ROOT; };
 		7D1500000000000000000046 /* ScrapbookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScrapbookTests.swift; path = TodayIsTests/ScrapbookTests.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000047 /* ShareCardPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShareCardPicker.swift; path = TodayIs/Views/Share/ShareCardPicker.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -589,6 +591,7 @@
 			children = (
 				55E77C1C262C99E4000AF1BD /* TIButton.swift */,
 				7D1500000000000000000042 /* ShareCard.swift */,
+				7D1500000000000000000047 /* ShareCardPicker.swift */,
 				550714E62630E2FD0036DE22 /* NationalDayLogo.swift */,
 				55E56237266C5109006F77C8 /* NationalHolidayLinkLogo.swift */,
 			);
@@ -845,6 +848,7 @@
 				55E5622A266985EE006F77C8 /* IconNames.swift in Sources */,
 				5593A0172AE0B0F0008FCE1A /* NationalDayListFeature.swift in Sources */,
 				7D1500000000000000000092 /* ShareCard.swift in Sources */,
+				7D1500000000000000000097 /* ShareCardPicker.swift in Sources */,
 				7D1500000000000000000091 /* ReminderFeature.swift in Sources */,
 				7D1500000000000000000095 /* ScrapbookFeature.swift in Sources */,
 				7D1500000000000000000090 /* ReminderClient.swift in Sources */,

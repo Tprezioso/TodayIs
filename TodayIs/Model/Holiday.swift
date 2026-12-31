@@ -16,8 +16,6 @@ public struct Holiday: Identifiable, Hashable, Sendable, Codable {
     public var celebration: String
     /// A true story about the day, checked against a source. Only some holidays have one.
     public var fact: String?
-    /// An optional page with more information.
-    public var url: URL?
     public var date: HolidayDate
     /// True for days of remembrance, which use gentler wording. Left out of the file otherwise.
     public var isSolemn: Bool?
@@ -28,7 +26,6 @@ public struct Holiday: Identifiable, Hashable, Sendable, Codable {
         emoji: String,
         description: String,
         celebration: String,
-        url: URL? = nil,
         date: HolidayDate
     ) {
         self.id = id
@@ -36,7 +33,6 @@ public struct Holiday: Identifiable, Hashable, Sendable, Codable {
         self.emoji = emoji
         self.description = description
         self.celebration = celebration
-        self.url = url
         self.date = date
     }
 

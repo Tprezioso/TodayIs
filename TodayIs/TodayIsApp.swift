@@ -9,7 +9,9 @@ import SwiftUI
 
 @main
 struct TodayIsApp: App {
-    @Environment(\.scenePhase) var scenePhase
+    init() {
+        ReminderTapDelegate.shared.install()
+    }
     
     var body: some Scene {
         WindowGroup {

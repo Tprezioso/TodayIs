@@ -10,12 +10,12 @@ import Testing
 struct HolidayDataTests {
     let store = HolidayStore.bundled
 
-    @Test func everyDateHasAtLeastTwoHolidays() {
+    @Test func everyDateHasAtLeastFourHolidays() {
         let daysInMonth = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
         for (index, days) in daysInMonth.enumerated() {
             for day in 1...days {
                 let fixed = store.holidays.filter { $0.date == .fixed(month: index + 1, day: day) }
-                #expect(fixed.count >= 2, "\(index + 1)/\(day) has \(fixed.count)")
+                #expect(fixed.count >= 4, "\(index + 1)/\(day) has \(fixed.count)")
             }
         }
     }

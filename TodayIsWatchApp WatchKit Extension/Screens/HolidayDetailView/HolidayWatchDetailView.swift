@@ -34,7 +34,7 @@ struct HolidayWatchDetailView: View {
                     Text(viewStore.name)
                         .font(.headline)
                     Text(viewStore.description)
-                    Text("How to Celebrate")
+                    Text(viewStore.celebrationTitle)
                         .font(.headline)
                         .foregroundStyle(Color.accentColor)
                     Text(viewStore.celebration)

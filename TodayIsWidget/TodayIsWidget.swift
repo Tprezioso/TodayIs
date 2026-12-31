@@ -66,7 +66,7 @@ struct TodayIsWidgetEntryView : View {
                     Text("\(entry.date.formatted(.dateTime.month(.abbreviated).day(.defaultDigits).year(.defaultDigits)))")
                         .font(.subheadline)
                         .bold()
-                    ForEach(entry.holidays.prefix(4), id: \.self) { index in
+                    ForEach(entry.holidays.prefix(3), id: \.self) { index in
                         Text("\(index.emoji) \(index.name)")
                             .lineLimit(1)
                             .bold()

@@ -5,11 +5,15 @@
 //  Created by Thomas Prezioso Jr on 5/29/21.
 //
 
+import ComposableArchitecture
 import SwiftUI
 
 struct MoreView: View {
+    let reminderStore: StoreOf<ReminderFeature>
+
     var body: some View {
         List {
+            NavigationLink("Morning Reminder", destination: ReminderView(store: reminderStore))
             NavigationLink("Change Icon", destination: IconView())
             NavigationLink("Developer", destination: DeveloperView())
         }.listStyle(InsetGroupedListStyle())
@@ -18,6 +22,6 @@ struct MoreView: View {
 
 struct MoreView_Previews: PreviewProvider {
     static var previews: some View {
-        MoreView()
+        MoreView(reminderStore: Store(initialState: ReminderFeature.State()) { ReminderFeature() })
     }
 }

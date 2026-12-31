@@ -36,7 +36,10 @@ struct NationalDayDetailFeature: View {
                     .bold()
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Label("How to Celebrate", systemImage: "party.popper.fill")
+                    Label(
+                        store.holiday.celebrationTitle,
+                        systemImage: store.holiday.isSolemn == true ? "heart.fill" : "party.popper.fill"
+                    )
                         .font(.headline)
                         .foregroundStyle(Color.accentColor)
                     Text(store.holiday.celebration)
@@ -51,7 +54,13 @@ struct NationalDayDetailFeature: View {
                             TIButton(title: "Learn More")
                         }
                     }
-                    ShareLink(item: store.holiday.shareText) {
+                    ShareLink(
+                        item: ShareCard(holiday: store.holiday),
+                        preview: SharePreview(
+                            "\(store.holiday.emoji) \(store.holiday.name)",
+                            image: ShareCard(holiday: store.holiday)
+                        )
+                    ) {
                         TIButton(title: "Share")
                     }
                 }

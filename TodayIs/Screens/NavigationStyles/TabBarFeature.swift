@@ -16,6 +16,8 @@ struct TabBarFeature {
         var tomorrowViewTab = NationalDayListDomain.State(isTodayView: false)
         var monthViewTab = MonthDomain.State()
         var selectedTab: Tab = .today
+        var reminder = ReminderFeature.State()
+        var isReminderPresented = false
     }
 
     enum Action {
@@ -24,7 +26,14 @@ struct TabBarFeature {
         case tomorrowViewTab(NationalDayListDomain.Action)
         case monthViewTab(MonthDomain.Action)
         case selectedTabChanged(Tab)
+        case reminder(ReminderFeature.Action)
+        case reminderPresented(Bool)
+        case becameActive
+        case listenForReminderTaps
+        case reminderTapped
     }
+
+    @Dependency(\.reminderClient) var reminderClient
 
     var body: some ReducerOf<Self> {
         Reduce { state, action in
@@ -33,7 +42,28 @@ struct TabBarFeature {
                 state.selectedTab = tab
                 return .none
 
-            case .todayViewTab, .tomorrowViewTab, .monthViewTab:
+            case .todayViewTab, .tomorrowViewTab, .monthViewTab, .reminder:
+                return .none
+
+            case let .reminderPresented(isPresented):
+                state.isReminderPresented = isPresented
+                return .none
+
+            case .becameActive:
+                return .send(.reminder(.refresh))
+
+            case .listenForReminderTaps:
+                return .run { send in
+                    for await _ in reminderClient.taps() {
+                        await send(.reminderTapped)
+                    }
+                }
+
+            case .reminderTapped:
+                // Show today's list, whatever was open before.
+                state.selectedTab = .today
+                state.isReminderPresented = false
+                state.todayViewTab.nationalDayDetailState = nil
                 return .none
             
             case .reloadTodayView:
@@ -61,6 +91,10 @@ struct TabBarFeature {
         Scope(state: \.monthViewTab, action: \.monthViewTab) {
             MonthDomain()
         }
+
+        Scope(state: \.reminder, action: \.reminder) {
+            ReminderFeature()
+        }
     }
 }
 
@@ -70,6 +104,7 @@ enum Tab {
 
 struct TabBarFeatureView: View {
     @Bindable var store: StoreOf<TabBarFeature>
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView(selection: $store.selectedTab.sending(\.selectedTabChanged)) {
@@ -80,6 +115,18 @@ struct TabBarFeatureView: View {
                         action: \.todayViewTab
                     )
                 )
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            store.send(.reminderPresented(true))
+                        } label: {
+                            Label(
+                                "Morning Reminder",
+                                systemImage: store.reminder.isOn ? "bell.fill" : "bell"
+                            )
+                        }
+                    }
+                }
             }
             .tabItem { Label("Today", systemImage: "calendar") }
             .tag(Tab.today)
@@ -107,7 +154,7 @@ struct TabBarFeatureView: View {
             .tag(Tab.monthly)
 
             NavigationView {
-                MoreView()
+                MoreView(reminderStore: store.scope(state: \.reminder, action: \.reminder))
                     .navigationTitle("More")
             }
             .tabItem {
@@ -119,6 +166,22 @@ struct TabBarFeatureView: View {
             store.send(.reloadTodayView)
         }
         .tint(.red)
+        .sheet(isPresented: $store.isReminderPresented.sending(\.reminderPresented)) {
+            NavigationStack {
+                ReminderView(store: store.scope(state: \.reminder, action: \.reminder))
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done") { store.send(.reminderPresented(false)) }
+                        }
+                    }
+            }
+            .presentationDetents([.medium, .large])
+            .tint(.red)
+        }
+        .task { await store.send(.listenForReminderTaps).finish() }
+        .onChange(of: scenePhase, initial: true) {
+            if scenePhase == .active { store.send(.becameActive) }
+        }
     }
 }
 

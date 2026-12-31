@@ -17,6 +17,8 @@ public struct Holiday: Identifiable, Hashable, Sendable, Codable {
     /// An optional page with more information.
     public var url: URL?
     public var date: HolidayDate
+    /// True for days of remembrance, which use gentler wording. Left out of the file otherwise.
+    public var isSolemn: Bool?
 
     public init(
         id: String,
@@ -36,8 +38,8 @@ public struct Holiday: Identifiable, Hashable, Sendable, Codable {
         self.date = date
     }
 
-    public var shareText: String {
-        "\(emoji) It's \(name)! \(description) How to celebrate: \(celebration)"
+    public var celebrationTitle: String {
+        isSolemn == true ? "How to Observe" : "How to Celebrate"
     }
 }
 

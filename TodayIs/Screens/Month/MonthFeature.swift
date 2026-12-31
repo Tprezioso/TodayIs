@@ -92,9 +92,12 @@ struct MonthFeature: View {
                     } label: {
                         Text(month.description.month)
                             .bold()
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                             .frame(maxWidth: .infinity)
                             .foregroundColor(.accentColor)
-                            .padding()
+                            .padding(.vertical)
+                            .padding(.horizontal, 8)
                             .background {
                                 RoundedRectangle(cornerRadius: 10)
                                     .fill(.white)
@@ -103,7 +106,8 @@ struct MonthFeature: View {
                     }
 
                 }
-            }.padding(.vertical)
+            }
+            .padding()
             .navigationTitle("Months")
         }
         .navigationDestination(item: $store.scope(state: \.monthDayFeature, action: \.monthDayFeature)) { store in
@@ -186,7 +190,9 @@ struct DayFeature: View {
                             }
                     }
                 }
-            }.navigationTitle("Months")
+            }
+            .padding(.horizontal)
+            .navigationTitle("Months")
         }
         .navigationDestination(item: $store.scope(state: \.selectedMonthState, action: \.selectedMonth)) { store in
             SelectedMonthView(store: store)

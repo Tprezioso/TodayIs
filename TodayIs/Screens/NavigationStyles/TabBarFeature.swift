@@ -165,7 +165,7 @@ struct TabBarFeatureView: View {
             .tabItem { Label("Scrapbook", systemImage: "seal") }
             .tag(Tab.scrapbook)
 
-            NavigationView {
+            NavigationStack {
                 MoreView(reminderStore: store.scope(state: \.reminder, action: \.reminder))
                     .navigationTitle("More")
             }

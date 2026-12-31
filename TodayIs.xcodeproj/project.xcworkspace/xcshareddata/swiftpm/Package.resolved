@@ -11,15 +11,6 @@
       }
     },
     {
-      "identity" : "purchases-ios",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/RevenueCat/purchases-ios.git",
-      "state" : {
-        "revision" : "590804fc3a141fb52762b9232ba5791fce645fe7",
-        "version" : "3.14.4"
-      }
-    },
-    {
       "identity" : "swift-case-paths",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-case-paths",
@@ -134,24 +125,6 @@
       "state" : {
         "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
         "version" : "604.0.0"
-      }
-    },
-    {
-      "identity" : "swiftui-introspect",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/siteline/SwiftUI-Introspect.git",
-      "state" : {
-        "revision" : "121c146fe591b1320238d054ae35c81ffa45f45a",
-        "version" : "0.12.0"
-      }
-    },
-    {
-      "identity" : "swiftuirefresh",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/timbersoftware/SwiftUIRefresh.git",
-      "state" : {
-        "revision" : "fa8fac7b5eb5c729983a8bef65f094b5e0d12014",
-        "version" : "0.0.3"
       }
     }
   ],

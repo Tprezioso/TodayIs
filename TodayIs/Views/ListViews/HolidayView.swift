@@ -8,6 +8,9 @@
 import SwiftUI
 
 public struct HolidayView: View {
+    /// One column on iPhone, two or more on iPad.
+    static let columns = [GridItem(.adaptive(minimum: 340), spacing: 20)]
+
     public init(holiday: Holiday) {
         self.holiday = holiday
     }

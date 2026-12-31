@@ -81,7 +81,7 @@ struct NationalDayListFeature: View {
                     if store.holidays.isEmpty && !store.isLoading {
                         EmptyState(message: "No holidays found for this day.")
                     }
-                    LazyVStack(spacing: 20) {
+                    LazyVGrid(columns: HolidayView.columns, spacing: 20) {
                         ForEach(store.holidays, id: \.self) { holiday in
                             Button {
                                 store.send(.didTapHoliday(holiday))

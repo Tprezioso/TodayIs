@@ -14,6 +14,7 @@ struct NationalDayDomain {
     struct State: Equatable {
         var holiday: Holiday
         @Shared(.celebrations) var celebrations
+        @Shared(.hasAskedForReview) var hasAskedForReview
 
         init(holiday: Holiday) {
             self.holiday = holiday
@@ -28,17 +29,22 @@ struct NationalDayDomain {
     enum Action {
         case didTapOtherHoliday(Holiday)
         case didTapStampButton
+        case reviewDelayEnded
     }
+
+    private enum CancelID { case review }
 
     @Dependency(\.date.now) var now
     @Dependency(\.calendar) var calendar
+    @Dependency(\.continuousClock) var clock
+    @Dependency(\.reviewClient) var reviewClient
 
     var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
             case let .didTapOtherHoliday(holiday):
                 state.holiday = holiday
-                return .none
+                return .cancel(id: CancelID.review)
 
             case .didTapStampButton:
                 var gregorian = Calendar(identifier: .gregorian)
@@ -51,7 +57,24 @@ struct NationalDayDomain {
                         celebrations.append(stamp)
                     }
                 }
-                return .none
+
+                // Ask once, right after someone celebrates. Never on a day of remembrance.
+                guard
+                    state.latestStamp == stamp,
+                    state.celebrations.count >= ReviewClient.stampsNeeded,
+                    !state.hasAskedForReview,
+                    state.holiday.isSolemn != true
+                else { return .cancel(id: CancelID.review) }
+                return .run { send in
+                    // Let the stamp land first.
+                    try await clock.sleep(for: .seconds(2))
+                    await send(.reviewDelayEnded)
+                }
+                .cancellable(id: CancelID.review, cancelInFlight: true)
+
+            case .reviewDelayEnded:
+                state.$hasAskedForReview.withLock { $0 = true }
+                return .run { _ in await reviewClient.request() }
             }
         }
     }
@@ -182,6 +205,9 @@ struct NationalDayDetailFeature: View {
             }
             .padding(.horizontal)
             .padding(.bottom)
+            // Keeps lines a comfortable length on iPad.
+            .frame(maxWidth: 700)
+            .frame(maxWidth: .infinity)
         }
         // Start back at the top when another holiday is picked.
         .id(store.holiday.id)

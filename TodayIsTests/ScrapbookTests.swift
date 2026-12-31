@@ -87,3 +87,68 @@ struct ScrapbookTests {
         #expect(try JSONDecoder().decode([Celebration].self, from: JSONEncoder().encode(stamps)) == stamps)
     }
 }
+
+@MainActor
+struct ReviewTests {
+    private func makeStore(
+        _ id: String,
+        stamps: Int,
+        hasAsked: Bool = false,
+        clock: TestClock<Duration>,
+        asked: LockIsolated<Int>
+    ) throws -> TestStoreOf<NationalDayDomain> {
+        let state = NationalDayDomain.State(holiday: try holiday(id))
+        state.$celebrations.withLock { $0 = (0..<stamps).map { stamp("hogmanay", 2020 + $0, 12, 31) } }
+        state.$hasAskedForReview.withLock { $0 = hasAsked }
+        let store = TestStore(initialState: state) {
+            NationalDayDomain()
+        } withDependencies: {
+            $0.date.now = date(2026, 12, 31)
+            $0.calendar = newYork
+            $0.continuousClock = clock
+            $0.reviewClient = ReviewClient { asked.withValue { $0 += 1 } }
+        }
+        store.exhaustivity = .off
+        return store
+    }
+
+    @Test func asksOnceAfterTheThirdStamp() async throws {
+        let clock = TestClock(), asked = LockIsolated(0)
+        let store = try makeStore("new-years-eve", stamps: 2, clock: clock, asked: asked)
+        await store.send(.didTapStampButton)
+        #expect(asked.value == 0)
+        await clock.advance(by: .seconds(2))
+        await store.receive(\.reviewDelayEnded)
+        await store.finish()
+        #expect(asked.value == 1)
+
+        // Taking the stamp back and stamping again doesn't ask twice.
+        await store.send(.didTapStampButton)
+        await store.send(.didTapStampButton)
+        await clock.advance(by: .seconds(5))
+        await store.finish()
+        #expect(asked.value == 1)
+    }
+
+    // The cases share storage, so they take turns.
+    @Test(.serialized, arguments: [("new-years-eve", 1, false), ("new-years-eve", 9, true), ("memorial-day", 9, false)])
+    func staysQuiet(id: String, stamps: Int, hasAsked: Bool) async throws {
+        let clock = TestClock(), asked = LockIsolated(0)
+        let store = try makeStore(id, stamps: stamps, hasAsked: hasAsked, clock: clock, asked: asked)
+        await store.send(.didTapStampButton)
+        await clock.advance(by: .seconds(5))
+        await store.finish()
+        #expect(asked.value == 0)
+    }
+
+    @Test func undoingTheStampCancelsTheQuestion() async throws {
+        let clock = TestClock(), asked = LockIsolated(0)
+        let store = try makeStore("new-years-eve", stamps: 2, clock: clock, asked: asked)
+        await store.send(.didTapStampButton)
+        await store.send(.didTapStampButton)
+        await clock.advance(by: .seconds(5))
+        await store.finish()
+        #expect(asked.value == 0)
+        #expect(!store.state.hasAskedForReview)
+    }
+}

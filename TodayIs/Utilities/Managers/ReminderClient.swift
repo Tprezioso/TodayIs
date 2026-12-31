@@ -111,17 +111,22 @@ final class ReminderTapDelegate: NSObject, UNUserNotificationCenterDelegate, Sen
         UNUserNotificationCenter.current().delegate = self
     }
 
+    // These use completion handlers on purpose. The async versions answer iOS from a background
+    // thread, which crashes the app when someone taps a reminder.
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
-        didReceive response: UNNotificationResponse
-    ) async {
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
         continuation.yield()
+        completionHandler()
     }
 
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
-        willPresent notification: UNNotification
-    ) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .sound])
     }
 }

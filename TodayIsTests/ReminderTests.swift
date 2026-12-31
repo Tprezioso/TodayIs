@@ -6,6 +6,7 @@
 import ComposableArchitecture
 import Foundation
 import Testing
+import UserNotifications
 import UIKit
 @testable import TodayIs
 
@@ -144,5 +145,33 @@ struct ShowTodayTests {
         #expect(store.selectedTab == .today)
         #expect(!store.isReminderPresented)
         #expect(store.todayViewTab.nationalDayDetailState == nil)
+    }
+}
+
+@MainActor
+struct ReminderTapTests {
+    /// iOS calls these on the main thread and stops the app if the answer comes from another one.
+    @Test func answersIOSOnTheMainThread() async throws {
+        let delegate: any UNUserNotificationCenterDelegate = ReminderTapDelegate.shared
+        let center = UNUserNotificationCenter.current()
+        // These have no public initializer.
+        let response = try #require((UNNotificationResponse.self as NSObject.Type).init() as? UNNotificationResponse)
+        let notification = try #require((UNNotification.self as NSObject.Type).init() as? UNNotification)
+
+        for _ in 1...20 {
+            let tapWasOnMain = await withCheckedContinuation { continuation in
+                delegate.userNotificationCenter?(center, didReceive: response) {
+                    continuation.resume(returning: Thread.isMainThread)
+                }
+            }
+            #expect(tapWasOnMain)
+
+            let bannerWasOnMain = await withCheckedContinuation { continuation in
+                delegate.userNotificationCenter?(center, willPresent: notification) { _ in
+                    continuation.resume(returning: Thread.isMainThread)
+                }
+            }
+            #expect(bannerWasOnMain)
+        }
     }
 }

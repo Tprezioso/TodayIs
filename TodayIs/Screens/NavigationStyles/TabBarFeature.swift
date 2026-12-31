@@ -15,6 +15,7 @@ struct TabBarFeature {
         var todayViewTab = NationalDayListDomain.State()
         var tomorrowViewTab = NationalDayListDomain.State(isTodayView: false)
         var monthViewTab = MonthDomain.State()
+        var scrapbookTab = ScrapbookFeature.State()
         var selectedTab: Tab = .today
         var reminder = ReminderFeature.State()
         var isReminderPresented = false
@@ -25,6 +26,7 @@ struct TabBarFeature {
         case reloadTodayView
         case tomorrowViewTab(NationalDayListDomain.Action)
         case monthViewTab(MonthDomain.Action)
+        case scrapbookTab(ScrapbookFeature.Action)
         case selectedTabChanged(Tab)
         case reminder(ReminderFeature.Action)
         case reminderPresented(Bool)
@@ -42,7 +44,7 @@ struct TabBarFeature {
                 state.selectedTab = tab
                 return .none
 
-            case .todayViewTab, .tomorrowViewTab, .monthViewTab, .reminder:
+            case .todayViewTab, .tomorrowViewTab, .monthViewTab, .scrapbookTab, .reminder:
                 return .none
 
             case let .reminderPresented(isPresented):
@@ -72,7 +74,7 @@ struct TabBarFeature {
                     return .send(.todayViewTab(.onAppear))
                 case .tomorrow:
                     return .send(.tomorrowViewTab(.onAppear))
-                case .monthly:
+                case .monthly, .scrapbook:
                     return .none
                 case .more:
                     return .none
@@ -92,6 +94,10 @@ struct TabBarFeature {
             MonthDomain()
         }
 
+        Scope(state: \.scrapbookTab, action: \.scrapbookTab) {
+            ScrapbookFeature()
+        }
+
         Scope(state: \.reminder, action: \.reminder) {
             ReminderFeature()
         }
@@ -99,7 +105,7 @@ struct TabBarFeature {
 }
 
 enum Tab {
-    case today, tomorrow, monthly, more
+    case today, tomorrow, monthly, scrapbook, more
 }
 
 struct TabBarFeatureView: View {
@@ -152,6 +158,12 @@ struct TabBarFeatureView: View {
             }
             .tabItem { Label("Month", systemImage: "calendar.badge.clock") }
             .tag(Tab.monthly)
+
+            NavigationStack {
+                ScrapbookView(store: store.scope(state: \.scrapbookTab, action: \.scrapbookTab))
+            }
+            .tabItem { Label("Scrapbook", systemImage: "seal") }
+            .tag(Tab.scrapbook)
 
             NavigationView {
                 MoreView(reminderStore: store.scope(state: \.reminder, action: \.reminder))

@@ -41,6 +41,14 @@ public struct Holiday: Identifiable, Hashable, Sendable, Codable {
     public var celebrationTitle: String {
         isSolemn == true ? "How to Observe" : "How to Celebrate"
     }
+
+    public var stampButtonTitle: String {
+        isSolemn == true ? "I Observed This" : "I Celebrated!"
+    }
+
+    public var stampTitle: String {
+        isSolemn == true ? "Observed" : "Celebrated"
+    }
 }
 
 /// When a holiday happens. In `holidays.json` this is one of:

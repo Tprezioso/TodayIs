@@ -86,6 +86,9 @@
 		7D1500000000000000000091 /* ReminderFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000041 /* ReminderFeature.swift */; };
 		7D1500000000000000000092 /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000042 /* ShareCard.swift */; };
 		7D1500000000000000000093 /* ReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000043 /* ReminderTests.swift */; };
+		7D1500000000000000000094 /* Celebration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000044 /* Celebration.swift */; };
+		7D1500000000000000000095 /* ScrapbookFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000045 /* ScrapbookFeature.swift */; };
+		7D1500000000000000000096 /* ScrapbookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000046 /* ScrapbookTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -211,6 +214,9 @@
 		7D1500000000000000000041 /* ReminderFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReminderFeature.swift; path = TodayIs/Screens/Reminder/ReminderFeature.swift; sourceTree = SOURCE_ROOT; };
 		7D1500000000000000000042 /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShareCard.swift; path = TodayIs/Views/Share/ShareCard.swift; sourceTree = SOURCE_ROOT; };
 		7D1500000000000000000043 /* ReminderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReminderTests.swift; path = TodayIsTests/ReminderTests.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000044 /* Celebration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Celebration.swift; path = TodayIs/Model/Celebration.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000045 /* ScrapbookFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScrapbookFeature.swift; path = TodayIs/Screens/Scrapbook/ScrapbookFeature.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000046 /* ScrapbookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScrapbookTests.swift; path = TodayIsTests/ScrapbookTests.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -278,6 +284,7 @@
 			children = (
 				5593A0162AE0B0F0008FCE1A /* NationalDayListFeature.swift */,
 				7D1500000000000000000041 /* ReminderFeature.swift */,
+				7D1500000000000000000045 /* ScrapbookFeature.swift */,
 			);
 			path = NationalDayList;
 			sourceTree = "<group>";
@@ -465,6 +472,7 @@
 				55E5621C2668488F006F77C8 /* IAPManager.swift */,
 				5593A01A2AE1D761008FCE1A /* HolidayClient.swift */,
 				7D1500000000000000000040 /* ReminderClient.swift */,
+				7D1500000000000000000044 /* Celebration.swift */,
 			);
 			path = Managers;
 			sourceTree = "<group>";
@@ -592,6 +600,7 @@
 			children = (
 				7D1500000000000000000003 /* HolidayStoreTests.swift */,
 				7D1500000000000000000043 /* ReminderTests.swift */,
+				7D1500000000000000000046 /* ScrapbookTests.swift */,
 			);
 			path = TodayIsTests;
 			sourceTree = "<group>";
@@ -837,7 +846,9 @@
 				5593A0172AE0B0F0008FCE1A /* NationalDayListFeature.swift in Sources */,
 				7D1500000000000000000092 /* ShareCard.swift in Sources */,
 				7D1500000000000000000091 /* ReminderFeature.swift in Sources */,
+				7D1500000000000000000095 /* ScrapbookFeature.swift in Sources */,
 				7D1500000000000000000090 /* ReminderClient.swift in Sources */,
+				7D1500000000000000000094 /* Celebration.swift in Sources */,
 				55E56238266C5109006F77C8 /* NationalHolidayLinkLogo.swift in Sources */,
 				5598E17D2662FAAA0047B02B /* MoreView.swift in Sources */,
 				55E5621F266972AC006F77C8 /* APRow.swift in Sources */,
@@ -873,6 +884,7 @@
 			files = (
 				7D1500000000000000000030 /* HolidayStoreTests.swift in Sources */,
 				7D1500000000000000000093 /* ReminderTests.swift in Sources */,
+				7D1500000000000000000096 /* ScrapbookTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

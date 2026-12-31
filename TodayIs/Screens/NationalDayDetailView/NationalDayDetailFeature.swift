@@ -13,17 +13,44 @@ struct NationalDayDomain {
     @ObservableState
     struct State: Equatable {
         var holiday: Holiday
+        @Shared(.celebrations) var celebrations
+
+        init(holiday: Holiday) {
+            self.holiday = holiday
+        }
+
+        /// The most recent stamp for this holiday, from any year.
+        var latestStamp: Celebration? {
+            celebrations.last { $0.holidayID == holiday.id }
+        }
     }
 
     enum Action {
         case didTapOtherHoliday(Holiday)
+        case didTapStampButton
     }
+
+    @Dependency(\.date.now) var now
+    @Dependency(\.calendar) var calendar
 
     var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
             case let .didTapOtherHoliday(holiday):
                 state.holiday = holiday
+                return .none
+
+            case .didTapStampButton:
+                var gregorian = Calendar(identifier: .gregorian)
+                gregorian.timeZone = calendar.timeZone
+                let stamp = Celebration(holidayID: state.holiday.id, on: now, calendar: gregorian)
+                state.$celebrations.withLock { celebrations in
+                    if celebrations.contains(where: { $0.id == stamp.id }) {
+                        celebrations.removeAll { $0.id == stamp.id }
+                    } else {
+                        celebrations.append(stamp)
+                    }
+                }
                 return .none
             }
         }
@@ -35,11 +62,19 @@ struct NationalDayDetailFeature: View {
 
     var body: some View {
         let details = HolidayDetails(holiday: store.holiday)
+        let isStampedToday = details.isToday && store.latestStamp?.year == details.year
 
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 HolidayArtwork(holiday: store.holiday)
                     .frame(height: 200)
+                    .overlay(alignment: .bottomTrailing) {
+                        if let stamp = store.latestStamp {
+                            InkStamp(text: store.holiday.stampTitle, date: stamp.dateText)
+                                .padding(20)
+                                .transition(.scale(scale: 2.5).combined(with: .opacity))
+                        }
+                    }
 
                 // In the page rather than the bar, which cuts long names short.
                 VStack(alignment: .leading, spacing: 6) {
@@ -65,6 +100,34 @@ struct NationalDayDetailFeature: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 10))
+
+                if details.isToday {
+                    Button {
+                        store.send(.didTapStampButton, animation: .spring(duration: 0.3, bounce: 0.4))
+                    } label: {
+                        Label(
+                            isStampedToday ? "In Your Scrapbook" : store.holiday.stampButtonTitle,
+                            systemImage: isStampedToday ? "checkmark.seal.fill" : "seal"
+                        )
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .foregroundStyle(isStampedToday ? Color.accentColor : .white)
+                        .background(
+                            Color.accentColor.opacity(isStampedToday ? 0.15 : 1),
+                            in: .rect(cornerRadius: 10)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(isStampedToday ? "Removes the stamp" : "Adds a stamp to your scrapbook")
+                } else {
+                    Label(
+                        "Come back on \(HolidayDetails.format(details.date, "MMMM d")) to stamp this one.",
+                        systemImage: "seal"
+                    )
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+                }
 
                 if !details.others.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
@@ -110,6 +173,7 @@ struct NationalDayDetailFeature: View {
         // Start back at the top when another holiday is picked.
         .id(store.holiday.id)
         .foregroundStyle(Color.primary)
+        .sensoryFeedback(.success, trigger: isStampedToday) { _, isStamped in isStamped }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -129,6 +193,7 @@ struct NationalDayDetailFeature: View {
 struct HolidayDetails: Equatable {
     var date: Date
     var countdown: String
+    var isToday: Bool
     var rule: String?
     var year: Int
     /// The other holidays on that same day.
@@ -145,6 +210,7 @@ struct HolidayDetails: Equatable {
         others = store.holidays(on: date, timeZone: calendar.timeZone).filter { $0.id != holiday.id }
 
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: date).day ?? 0
+        isToday = days <= 0
         countdown = switch days {
         case ...0: "Today"
         case 1: "Tomorrow"

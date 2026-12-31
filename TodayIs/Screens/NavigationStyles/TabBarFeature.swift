@@ -5,8 +5,8 @@
 //  Created by Thomas Prezioso Jr on 10/31/23.
 //
 
-import SwiftUI
 import ComposableArchitecture
+import Foundation
 
 @Reducer
 struct TabBarFeature {
@@ -15,7 +15,10 @@ struct TabBarFeature {
         var todayViewTab = NationalDayListDomain.State()
         var tomorrowViewTab = NationalDayListDomain.State(isTodayView: false)
         var monthViewTab = MonthDomain.State()
+        var scrapbookTab = ScrapbookFeature.State()
         var selectedTab: Tab = .today
+        var reminder = ReminderFeature.State()
+        var isReminderPresented = false
     }
 
     enum Action {
@@ -23,8 +26,16 @@ struct TabBarFeature {
         case reloadTodayView
         case tomorrowViewTab(NationalDayListDomain.Action)
         case monthViewTab(MonthDomain.Action)
+        case scrapbookTab(ScrapbookFeature.Action)
         case selectedTabChanged(Tab)
+        case reminder(ReminderFeature.Action)
+        case reminderPresented(Bool)
+        case becameActive
+        case listenForReminderTaps
+        case showToday
     }
+
+    @Dependency(\.reminderClient) var reminderClient
 
     var body: some ReducerOf<Self> {
         Reduce { state, action in
@@ -33,7 +44,28 @@ struct TabBarFeature {
                 state.selectedTab = tab
                 return .none
 
-            case .todayViewTab, .tomorrowViewTab, .monthViewTab:
+            case .todayViewTab, .tomorrowViewTab, .monthViewTab, .scrapbookTab, .reminder:
+                return .none
+
+            case let .reminderPresented(isPresented):
+                state.isReminderPresented = isPresented
+                return .none
+
+            case .becameActive:
+                return .send(.reminder(.refresh))
+
+            case .listenForReminderTaps:
+                return .run { send in
+                    for await _ in reminderClient.taps() {
+                        await send(.showToday)
+                    }
+                }
+
+            case .showToday:
+                // Show today's list, whatever was open before.
+                state.selectedTab = .today
+                state.isReminderPresented = false
+                state.todayViewTab.nationalDayDetailState = nil
                 return .none
             
             case .reloadTodayView:
@@ -42,7 +74,7 @@ struct TabBarFeature {
                     return .send(.todayViewTab(.onAppear))
                 case .tomorrow:
                     return .send(.tomorrowViewTab(.onAppear))
-                case .monthly:
+                case .monthly, .scrapbook:
                     return .none
                 case .more:
                     return .none
@@ -61,70 +93,17 @@ struct TabBarFeature {
         Scope(state: \.monthViewTab, action: \.monthViewTab) {
             MonthDomain()
         }
+
+        Scope(state: \.scrapbookTab, action: \.scrapbookTab) {
+            ScrapbookFeature()
+        }
+
+        Scope(state: \.reminder, action: \.reminder) {
+            ReminderFeature()
+        }
     }
 }
 
 enum Tab {
-    case today, tomorrow, monthly, more
-}
-
-struct TabBarFeatureView: View {
-    @Bindable var store: StoreOf<TabBarFeature>
-
-    var body: some View {
-        TabView(selection: $store.selectedTab.sending(\.selectedTabChanged)) {
-            NavigationStack {
-                NationalDayListFeature(
-                    store: self.store.scope(
-                        state: \.todayViewTab,
-                        action: \.todayViewTab
-                    )
-                )
-            }
-            .tabItem { Label("Today", systemImage: "calendar") }
-            .tag(Tab.today)
-
-            NavigationStack {
-                NationalDayListFeature(
-                    store: self.store.scope(
-                        state: \.tomorrowViewTab,
-                        action: \.tomorrowViewTab
-                    )
-                )
-            }
-            .tabItem { Label("Tomorrow", systemImage: "calendar.badge.plus") }
-            .tag(Tab.tomorrow)
-
-            NavigationStack {
-                MonthFeature(
-                    store: self.store.scope(
-                        state: \.monthViewTab,
-                        action: \.monthViewTab
-                    )
-                )
-            }
-            .tabItem { Label("Month", systemImage: "calendar.badge.clock") }
-            .tag(Tab.monthly)
-
-            NavigationView {
-                MoreView()
-                    .navigationTitle("More")
-            }
-            .tabItem {
-                Label("More", systemImage: "ellipsis")
-            }
-            .tag(Tab.more)
-        }
-        .onTapGesture(count: 2) {
-            store.send(.reloadTodayView)
-        }
-        .tint(.red)
-    }
-}
-
-
-#Preview {
-    TabBarFeatureView(store: .init(initialState: TabBarFeature.State()) {
-        TabBarFeature()
-    })
+    case today, tomorrow, monthly, scrapbook, more
 }

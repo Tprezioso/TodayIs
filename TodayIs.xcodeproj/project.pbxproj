@@ -7,22 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		550714E72630E2FD0036DE22 /* NationalDayLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550714E62630E2FD0036DE22 /* NationalDayLogo.swift */; };
 		550FDB6B267AA596000A211C /* Blue@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 550FDB6A267AA596000A211C /* Blue@2x.png */; };
 		550FDB6D267AA59D000A211C /* Blue@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 550FDB6C267AA59D000A211C /* Blue@3x.png */; };
-		552917DE2F57DE9300AD317B /* DatabaseSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 552917DD2F57DE9300AD317B /* DatabaseSchema.swift */; };
-		552917DF2F57DE9300AD317B /* DatabaseSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 552917DD2F57DE9300AD317B /* DatabaseSchema.swift */; };
-		552917E02F57DE9300AD317B /* DatabaseSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 552917DD2F57DE9300AD317B /* DatabaseSchema.swift */; };
-		552917E52F57E1C900AD317B /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = 552917E42F57E1C900AD317B /* SQLiteData */; };
-		552917E72F57E1D200AD317B /* StructuredQueries in Frameworks */ = {isa = PBXBuildFile; productRef = 552917E62F57E1D200AD317B /* StructuredQueries */; };
-		552917E92F57E1D900AD317B /* Tagged in Frameworks */ = {isa = PBXBuildFile; productRef = 552917E82F57E1D900AD317B /* Tagged */; };
-		552917EB2F586BE400AD317B /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = 552917EA2F586BE400AD317B /* SQLiteData */; };
-		552917ED2F586C5500AD317B /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = 552917EC2F586C5500AD317B /* SQLiteData */; };
-		552917EF2F586C5C00AD317B /* StructuredQueries in Frameworks */ = {isa = PBXBuildFile; productRef = 552917EE2F586C5C00AD317B /* StructuredQueries */; };
-		552917F12F586C6900AD317B /* StructuredQueries in Frameworks */ = {isa = PBXBuildFile; productRef = 552917F02F586C6900AD317B /* StructuredQueries */; };
-		552917F32F586C9300AD317B /* Tagged in Frameworks */ = {isa = PBXBuildFile; productRef = 552917F22F586C9300AD317B /* Tagged */; };
-		552917F52F586CA800AD317B /* Tagged in Frameworks */ = {isa = PBXBuildFile; productRef = 552917F42F586CA800AD317B /* Tagged */; };
-		5536458E28D891CA00A8F646 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 5574D0C528D62DCD008A8936 /* SwiftSoup */; };
 		553C68C0268277FB00367E0C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 553C68BF268277FB00367E0C /* WidgetKit.framework */; };
 		553C68C2268277FB00367E0C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 553C68C1268277FB00367E0C /* SwiftUI.framework */; };
 		553C68C5268277FB00367E0C /* TodayIsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 553C68C4268277FB00367E0C /* TodayIsWidget.swift */; };
@@ -30,8 +16,6 @@
 		553C68CA268277FC00367E0C /* TodayIsWidget.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = 553C68C6268277FB00367E0C /* TodayIsWidget.intentdefinition */; };
 		553C68CB268277FC00367E0C /* TodayIsWidget.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = 553C68C6268277FB00367E0C /* TodayIsWidget.intentdefinition */; };
 		553C68CE268277FC00367E0C /* TodayIsWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 553C68BD268277FB00367E0C /* TodayIsWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		553C68D62682845F00367E0C /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 553C68D52682845F00367E0C /* SwiftSoup */; };
-		553ED5A826225A2A000D5757 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 553ED5A726225A2A000D5757 /* SwiftSoup */; };
 		553ED5AC26226C0B000D5757 /* Holiday.swift in Sources */ = {isa = PBXBuildFile; fileRef = 553ED5AB26226C0B000D5757 /* Holiday.swift */; };
 		556C965A26FBADF500978D09 /* TIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556C965926FBADF500978D09 /* TIError.swift */; };
 		556C965C26FBAE0B00978D09 /* Alert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556C965B26FBAE0B00978D09 /* Alert.swift */; };
@@ -55,8 +39,6 @@
 		55A32ECB26EBE5B800E8B853 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55A32ECA26EBE5B800E8B853 /* Assets.xcassets */; };
 		55A32ED726EBE5B800E8B853 /* TodayIsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A32ED626EBE5B800E8B853 /* TodayIsApp.swift */; };
 		55A32ED926EBE5B800E8B853 /* HolidayWatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A32ED826EBE5B800E8B853 /* HolidayWatchView.swift */; };
-		55A32EDB26EBE5B800E8B853 /* NotificationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A32EDA26EBE5B800E8B853 /* NotificationController.swift */; };
-		55A32EDD26EBE5B800E8B853 /* NotificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A32EDC26EBE5B800E8B853 /* NotificationView.swift */; };
 		55A32EDF26EBE5B800E8B853 /* ComplicationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A32EDE26EBE5B800E8B853 /* ComplicationController.swift */; };
 		55A32EE126EBE5B900E8B853 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55A32EE026EBE5B900E8B853 /* Assets.xcassets */; };
 		55A32EE426EBE5B900E8B853 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55A32EE326EBE5B900E8B853 /* Preview Assets.xcassets */; };
@@ -67,22 +49,16 @@
 		55CB530828E8CA15007F545C /* SelectedMonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55CB530728E8CA15007F545C /* SelectedMonthView.swift */; };
 		55D06501294637FA00F46842 /* Pink@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 55D06500294637FA00F46842 /* Pink@2x.png */; };
 		55D065032946380000F46842 /* Pink@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 55D065022946380000F46842 /* Pink@3x.png */; };
-		55E1FF6F26350576007FA5CB /* SwiftUIRefresh in Frameworks */ = {isa = PBXBuildFile; productRef = 55E1FF6E26350576007FA5CB /* SwiftUIRefresh */; };
 		55E5620D26667B27006F77C8 /* String+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E5620C26667B27006F77C8 /* String+Ext.swift */; };
 		55E5620F2666B2DB006F77C8 /* Date+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E5620E2666B2DB006F77C8 /* Date+Ext.swift */; };
 		55E562112668336F006F77C8 /* MoreDetailedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E562102668336F006F77C8 /* MoreDetailedView.swift */; };
-		55E5621326683428006F77C8 /* TipJarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E5621226683428006F77C8 /* TipJarView.swift */; };
 		55E562182668351D006F77C8 /* DeveloperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E562172668351D006F77C8 /* DeveloperView.swift */; };
-		55E5621B26684839006F77C8 /* Purchases in Frameworks */ = {isa = PBXBuildFile; productRef = 55E5621A26684839006F77C8 /* Purchases */; };
-		55E5621D2668488F006F77C8 /* IAPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E5621C2668488F006F77C8 /* IAPManager.swift */; };
-		55E5621F266972AC006F77C8 /* APRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E5621E266972AC006F77C8 /* APRow.swift */; };
 		55E5622126697E4A006F77C8 /* IconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E5622026697E4A006F77C8 /* IconView.swift */; };
 		55E562242669833C006F77C8 /* Blue.png in Resources */ = {isa = PBXBuildFile; fileRef = 55E562232669833C006F77C8 /* Blue.png */; };
 		55E5622626698361006F77C8 /* Green.png in Resources */ = {isa = PBXBuildFile; fileRef = 55E5622526698361006F77C8 /* Green.png */; };
 		55E5622826698381006F77C8 /* Pink.png in Resources */ = {isa = PBXBuildFile; fileRef = 55E5622726698381006F77C8 /* Pink.png */; };
 		55E5622A266985EE006F77C8 /* IconNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E56229266985EE006F77C8 /* IconNames.swift */; };
 		55E56230266C4EAB006F77C8 /* EmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E5622F266C4EAB006F77C8 /* EmptyState.swift */; };
-		55E56238266C5109006F77C8 /* NationalHolidayLinkLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E56237266C5109006F77C8 /* NationalHolidayLinkLogo.swift */; };
 		55E77C1D262C99E4000AF1BD /* TIButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E77C1C262C99E4000AF1BD /* TIButton.swift */; };
 		55F69BEE2B2950020054F3B8 /* HolidayClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5593A01A2AE1D761008FCE1A /* HolidayClient.swift */; };
 		55F69BF32B2CA2160054F3B8 /* Holiday.swift in Sources */ = {isa = PBXBuildFile; fileRef = 553ED5AB26226C0B000D5757 /* Holiday.swift */; };
@@ -90,6 +66,70 @@
 		55F69BF52B2CA2310054F3B8 /* HolidayClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5593A01A2AE1D761008FCE1A /* HolidayClient.swift */; };
 		55F69BF72B2CA6BE0054F3B8 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 55F69BF62B2CA6BE0054F3B8 /* ComposableArchitecture */; };
 		55F69BF92B3108D80054F3B8 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 55F69BF82B3108D80054F3B8 /* ComposableArchitecture */; };
+		7D1500000000000000000010 /* HolidayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000001 /* HolidayStore.swift */; };
+		7D1500000000000000000011 /* HolidayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000001 /* HolidayStore.swift */; };
+		7D1500000000000000000012 /* HolidayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000001 /* HolidayStore.swift */; };
+		7D1500000000000000000020 /* holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000002 /* holidays.json */; };
+		7D1500000000000000000021 /* holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000002 /* holidays.json */; };
+		7D1500000000000000000022 /* holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000002 /* holidays.json */; };
+		7D1500000000000000000030 /* HolidayStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000003 /* HolidayStoreTests.swift */; };
+		7D1500000000000000000090 /* ReminderClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000040 /* ReminderClient.swift */; };
+		7D1500000000000000000091 /* ReminderFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000041 /* ReminderFeature.swift */; };
+		7D1500000000000000000092 /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000042 /* ShareCard.swift */; };
+		7D1500000000000000000093 /* ReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000043 /* ReminderTests.swift */; };
+		7D1500000000000000000094 /* Celebration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000044 /* Celebration.swift */; };
+		7D1500000000000000000095 /* ScrapbookFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000045 /* ScrapbookFeature.swift */; };
+		7D1500000000000000000096 /* ScrapbookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000046 /* ScrapbookTests.swift */; };
+		7D1500000000000000000097 /* ShareCardPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000047 /* ShareCardPicker.swift */; };
+		7D1500000000000000000098 /* ReviewClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000048 /* ReviewClient.swift */; };
+		7D1500000000000000000099 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000049 /* PrivacyInfo.xcprivacy */; };
+		7D150000000000000000009A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000049 /* PrivacyInfo.xcprivacy */; };
+		7D150000000000000000009B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000049 /* PrivacyInfo.xcprivacy */; };
+		7D150000000000000000010E /* Holiday+Samples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000010D /* Holiday+Samples.swift */; };
+		7D150000000000000000010F /* Holiday+Samples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000010D /* Holiday+Samples.swift */; };
+		7D1500000000000000000110 /* Holiday+Samples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000010D /* Holiday+Samples.swift */; };
+		7D1500000000000000000111 /* Holiday+Samples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000010D /* Holiday+Samples.swift */; };
+		7D1500000000000000000113 /* Holiday+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000112 /* Holiday+Style.swift */; };
+		7D1500000000000000000114 /* Holiday+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000112 /* Holiday+Style.swift */; };
+		7D1500000000000000000116 /* HolidayDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000115 /* HolidayDetails.swift */; };
+		7D1500000000000000000117 /* HolidayDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000115 /* HolidayDetails.swift */; };
+		7D1500000000000000000119 /* MonthDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000118 /* MonthDomain.swift */; };
+		7D150000000000000000011A /* MonthDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000118 /* MonthDomain.swift */; };
+		7D150000000000000000011C /* NationalDayDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000011B /* NationalDayDomain.swift */; };
+		7D150000000000000000011D /* NationalDayDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000011B /* NationalDayDomain.swift */; };
+		7D150000000000000000011F /* NationalDayListDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000011E /* NationalDayListDomain.swift */; };
+		7D1500000000000000000120 /* NationalDayListDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000011E /* NationalDayListDomain.swift */; };
+		7D1500000000000000000122 /* TabBarFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000121 /* TabBarFeatureView.swift */; };
+		7D1500000000000000000124 /* InkStamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000123 /* InkStamp.swift */; };
+		7D1500000000000000000125 /* InkStamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000123 /* InkStamp.swift */; };
+		7D1500000000000000000128 /* ReminderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000126 /* ReminderView.swift */; };
+		7D150000000000000000012B /* ScrapbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000129 /* ScrapbookView.swift */; };
+		7D150000000000000000012C /* TabBarFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A624AA2AF1BA2E00E7B686 /* TabBarFeature.swift */; };
+		7D150000000000000000012D /* ReminderClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000040 /* ReminderClient.swift */; };
+		7D150000000000000000012E /* ReminderFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000041 /* ReminderFeature.swift */; };
+		7D150000000000000000012F /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000042 /* ShareCard.swift */; };
+		7D1500000000000000000130 /* Celebration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000044 /* Celebration.swift */; };
+		7D1500000000000000000131 /* ScrapbookFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000045 /* ScrapbookFeature.swift */; };
+		7D1500000000000000000132 /* ReviewClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000048 /* ReviewClient.swift */; };
+		7D1500000000000000000135 /* MonthWatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000133 /* MonthWatchView.swift */; };
+		7D1500000000000000000138 /* ScrapbookWatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000136 /* ScrapbookWatchView.swift */; };
+		7D150000000000000000013B /* ReminderWatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000139 /* ReminderWatchView.swift */; };
+		7D150000000000000000013E /* ShareCardWatchPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000013C /* ShareCardWatchPicker.swift */; };
+		7D1500000000000000000140 /* HolidayTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000013F /* HolidayTimeline.swift */; };
+		7D1500000000000000000141 /* HolidayTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000013F /* HolidayTimeline.swift */; };
+		7D1500000000000000000145 /* TodayIsWatchWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000142 /* TodayIsWatchWidget.swift */; };
+		7D1500000000000000000146 /* Holiday.swift in Sources */ = {isa = PBXBuildFile; fileRef = 553ED5AB26226C0B000D5757 /* Holiday.swift */; };
+		7D1500000000000000000147 /* HolidayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000001 /* HolidayStore.swift */; };
+		7D1500000000000000000148 /* holidays.json in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000002 /* holidays.json */; };
+		7D1500000000000000000149 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000049 /* PrivacyInfo.xcprivacy */; };
+		7D150000000000000000010C /* TodayIsWatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000108 /* TodayIsWatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7D1500000000000000000302 /* CloudStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000301 /* CloudStore.swift */; };
+		7D1500000000000000000303 /* CloudStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000301 /* CloudStore.swift */; };
+		7D1500000000000000000305 /* ScrapbookSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000304 /* ScrapbookSync.swift */; };
+		7D1500000000000000000306 /* ScrapbookSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000304 /* ScrapbookSync.swift */; };
+		7D1500000000000000000308 /* PhoneReminderClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000307 /* PhoneReminderClient.swift */; };
+		7D1500000000000000000309 /* PhoneReminderClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1500000000000000000307 /* PhoneReminderClient.swift */; };
+		7D150000000000000000030B /* SyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D150000000000000000030A /* SyncTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -106,6 +146,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = 55A32EC426EBE5B700E8B853;
 			remoteInfo = "TodayIsWatchApp WatchKit App";
+		};
+		7D1500000000000000000006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 558A54E025F6A4C9003E1072 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 558A54E725F6A4C9003E1072;
+			remoteInfo = TodayIs;
+		};
+		7D1500000000000000000109 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 558A54E025F6A4C9003E1072 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D1500000000000000000101;
+			remoteInfo = TodayIsWatchWidgetExtension;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -132,13 +186,22 @@
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7D150000000000000000010B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7D150000000000000000010C /* TodayIsWatchWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		550714E62630E2FD0036DE22 /* NationalDayLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NationalDayLogo.swift; sourceTree = "<group>"; };
 		550FDB6A267AA596000A211C /* Blue@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Blue@2x.png"; sourceTree = "<group>"; };
 		550FDB6C267AA59D000A211C /* Blue@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Blue@3x.png"; sourceTree = "<group>"; };
-		552917DD2F57DE9300AD317B /* DatabaseSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseSchema.swift; sourceTree = "<group>"; };
 		553C68BD268277FB00367E0C /* TodayIsWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TodayIsWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		553C68BF268277FB00367E0C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		553C68C1268277FB00367E0C /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -172,8 +235,6 @@
 		55A32ECC26EBE5B800E8B853 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		55A32ED626EBE5B800E8B853 /* TodayIsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayIsApp.swift; sourceTree = "<group>"; };
 		55A32ED826EBE5B800E8B853 /* HolidayWatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayWatchView.swift; sourceTree = "<group>"; };
-		55A32EDA26EBE5B800E8B853 /* NotificationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationController.swift; sourceTree = "<group>"; };
-		55A32EDC26EBE5B800E8B853 /* NotificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationView.swift; sourceTree = "<group>"; };
 		55A32EDE26EBE5B800E8B853 /* ComplicationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComplicationController.swift; sourceTree = "<group>"; };
 		55A32EE026EBE5B900E8B853 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		55A32EE326EBE5B900E8B853 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -189,18 +250,52 @@
 		55E5620C26667B27006F77C8 /* String+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Ext.swift"; sourceTree = "<group>"; };
 		55E5620E2666B2DB006F77C8 /* Date+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Ext.swift"; sourceTree = "<group>"; };
 		55E562102668336F006F77C8 /* MoreDetailedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreDetailedView.swift; sourceTree = "<group>"; };
-		55E5621226683428006F77C8 /* TipJarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJarView.swift; sourceTree = "<group>"; };
 		55E562172668351D006F77C8 /* DeveloperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperView.swift; sourceTree = "<group>"; };
-		55E5621C2668488F006F77C8 /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
-		55E5621E266972AC006F77C8 /* APRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APRow.swift; sourceTree = "<group>"; };
 		55E5622026697E4A006F77C8 /* IconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconView.swift; sourceTree = "<group>"; };
 		55E562232669833C006F77C8 /* Blue.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Blue.png; sourceTree = "<group>"; };
 		55E5622526698361006F77C8 /* Green.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Green.png; sourceTree = "<group>"; };
 		55E5622726698381006F77C8 /* Pink.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Pink.png; sourceTree = "<group>"; };
 		55E56229266985EE006F77C8 /* IconNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconNames.swift; sourceTree = "<group>"; };
 		55E5622F266C4EAB006F77C8 /* EmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyState.swift; sourceTree = "<group>"; };
-		55E56237266C5109006F77C8 /* NationalHolidayLinkLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NationalHolidayLinkLogo.swift; sourceTree = "<group>"; };
 		55E77C1C262C99E4000AF1BD /* TIButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIButton.swift; sourceTree = "<group>"; };
+		7D1500000000000000000001 /* HolidayStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayStore.swift; sourceTree = "<group>"; };
+		7D1500000000000000000002 /* holidays.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = holidays.json; sourceTree = "<group>"; };
+		7D1500000000000000000003 /* HolidayStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayStoreTests.swift; sourceTree = "<group>"; };
+		7D1500000000000000000004 /* TodayIsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TodayIsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D1500000000000000000040 /* ReminderClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReminderClient.swift; path = TodayIs/Utilities/Managers/ReminderClient.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000041 /* ReminderFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReminderFeature.swift; path = TodayIs/Screens/Reminder/ReminderFeature.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000042 /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShareCard.swift; path = TodayIs/Views/Share/ShareCard.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000043 /* ReminderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReminderTests.swift; path = TodayIsTests/ReminderTests.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000044 /* Celebration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Celebration.swift; path = TodayIs/Model/Celebration.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000045 /* ScrapbookFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScrapbookFeature.swift; path = TodayIs/Screens/Scrapbook/ScrapbookFeature.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000046 /* ScrapbookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScrapbookTests.swift; path = TodayIsTests/ScrapbookTests.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000047 /* ShareCardPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShareCardPicker.swift; path = TodayIs/Views/Share/ShareCardPicker.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000048 /* ReviewClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReviewClient.swift; path = TodayIs/Utilities/Managers/ReviewClient.swift; sourceTree = SOURCE_ROOT; };
+		7D1500000000000000000049 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = TodayIs/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		7D150000000000000000010D /* Holiday+Samples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Holiday+Samples.swift"; sourceTree = "<group>"; };
+		7D1500000000000000000112 /* Holiday+Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Holiday+Style.swift"; sourceTree = "<group>"; };
+		7D1500000000000000000115 /* HolidayDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayDetails.swift; sourceTree = "<group>"; };
+		7D1500000000000000000118 /* MonthDomain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthDomain.swift; sourceTree = "<group>"; };
+		7D150000000000000000011B /* NationalDayDomain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NationalDayDomain.swift; sourceTree = "<group>"; };
+		7D150000000000000000011E /* NationalDayListDomain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NationalDayListDomain.swift; sourceTree = "<group>"; };
+		7D1500000000000000000121 /* TabBarFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarFeatureView.swift; sourceTree = "<group>"; };
+		7D1500000000000000000123 /* InkStamp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InkStamp.swift; sourceTree = "<group>"; };
+		7D1500000000000000000126 /* ReminderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderView.swift; sourceTree = "<group>"; };
+		7D1500000000000000000129 /* ScrapbookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrapbookView.swift; sourceTree = "<group>"; };
+		7D1500000000000000000133 /* MonthWatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthWatchView.swift; sourceTree = "<group>"; };
+		7D1500000000000000000136 /* ScrapbookWatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrapbookWatchView.swift; sourceTree = "<group>"; };
+		7D1500000000000000000139 /* ReminderWatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderWatchView.swift; sourceTree = "<group>"; };
+		7D150000000000000000013C /* ShareCardWatchPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardWatchPicker.swift; sourceTree = "<group>"; };
+		7D150000000000000000013F /* HolidayTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayTimeline.swift; sourceTree = "<group>"; };
+		7D1500000000000000000142 /* TodayIsWatchWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayIsWatchWidget.swift; sourceTree = "<group>"; };
+		7D1500000000000000000143 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7D1500000000000000000108 /* TodayIsWatchWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TodayIsWatchWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D1500000000000000000301 /* CloudStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudStore.swift; sourceTree = "<group>"; };
+		7D1500000000000000000304 /* ScrapbookSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrapbookSync.swift; sourceTree = "<group>"; };
+		7D1500000000000000000307 /* PhoneReminderClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneReminderClient.swift; sourceTree = "<group>"; };
+		7D150000000000000000030A /* SyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncTests.swift; sourceTree = "<group>"; };
+		7D150000000000000000030C /* TodayIs.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TodayIs.entitlements; sourceTree = "<group>"; };
+		7D150000000000000000030D /* TodayIsWatchApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TodayIsWatchApp.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -210,11 +305,7 @@
 			files = (
 				553C68C2268277FB00367E0C /* SwiftUI.framework in Frameworks */,
 				553C68C0268277FB00367E0C /* WidgetKit.framework in Frameworks */,
-				552917F12F586C6900AD317B /* StructuredQueries in Frameworks */,
-				552917EB2F586BE400AD317B /* SQLiteData in Frameworks */,
 				55F69BF72B2CA6BE0054F3B8 /* ComposableArchitecture in Frameworks */,
-				553C68D62682845F00367E0C /* SwiftSoup in Frameworks */,
-				552917F32F586C9300AD317B /* Tagged in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -222,13 +313,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				55E1FF6F26350576007FA5CB /* SwiftUIRefresh in Frameworks */,
-				553ED5A826225A2A000D5757 /* SwiftSoup in Frameworks */,
-				552917E72F57E1D200AD317B /* StructuredQueries in Frameworks */,
-				552917E52F57E1C900AD317B /* SQLiteData in Frameworks */,
 				5593A0192AE0B1B7008FCE1A /* ComposableArchitecture in Frameworks */,
-				55E5621B26684839006F77C8 /* Purchases in Frameworks */,
-				552917E92F57E1D900AD317B /* Tagged in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -236,11 +321,14 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				552917F52F586CA800AD317B /* Tagged in Frameworks */,
-				552917EF2F586C5C00AD317B /* StructuredQueries in Frameworks */,
-				5536458E28D891CA00A8F646 /* SwiftSoup in Frameworks */,
-				552917ED2F586C5500AD317B /* SQLiteData in Frameworks */,
 				55F69BF92B3108D80054F3B8 /* ComposableArchitecture in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D1500000000000000000103 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -250,6 +338,7 @@
 		550714E9263104120036DE22 /* NationalDayDetailView */ = {
 			isa = PBXGroup;
 			children = (
+				7D150000000000000000011B /* NationalDayDomain.swift */,
 				558DE5F12AE8931800E8C581 /* NationalDayDetailFeature.swift */,
 			);
 			path = NationalDayDetailView;
@@ -267,6 +356,7 @@
 		553C68C3268277FB00367E0C /* TodayIsWidget */ = {
 			isa = PBXGroup;
 			children = (
+				7D150000000000000000013F /* HolidayTimeline.swift */,
 				553C68C4268277FB00367E0C /* TodayIsWidget.swift */,
 				553C68C7268277FC00367E0C /* Assets.xcassets */,
 				553C68C6268277FB00367E0C /* TodayIsWidget.intentdefinition */,
@@ -278,7 +368,10 @@
 		553ED5B2262355DE000D5757 /* NationalDayList */ = {
 			isa = PBXGroup;
 			children = (
+				7D150000000000000000011E /* NationalDayListDomain.swift */,
 				5593A0162AE0B0F0008FCE1A /* NationalDayListFeature.swift */,
+				7D1500000000000000000041 /* ReminderFeature.swift */,
+				7D1500000000000000000045 /* ScrapbookFeature.swift */,
 			);
 			path = NationalDayList;
 			sourceTree = "<group>";
@@ -286,9 +379,13 @@
 		553ED5B42623560A000D5757 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				7D1500000000000000000115 /* HolidayDetails.swift */,
+				7D1500000000000000000112 /* Holiday+Style.swift */,
+				7D150000000000000000010D /* Holiday+Samples.swift */,
 				553ED5AB26226C0B000D5757 /* Holiday.swift */,
+				7D1500000000000000000001 /* HolidayStore.swift */,
+				7D1500000000000000000002 /* holidays.json */,
 				557AED092628F50E009B6FCD /* RemoteImage.swift */,
-				552917DD2F57DE9300AD317B /* DatabaseSchema.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -304,6 +401,10 @@
 		5544084A26FF708500B9DB4E /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				7D150000000000000000013D /* Share */,
+				7D150000000000000000013A /* Reminder */,
+				7D1500000000000000000137 /* Scrapbook */,
+				7D1500000000000000000134 /* Month */,
 				556C966226FE599B00978D09 /* TodayWatchView */,
 				556C966B26FE5B2C00978D09 /* HolidayDetailView */,
 			);
@@ -338,10 +439,12 @@
 		558A54DF25F6A4C9003E1072 = {
 			isa = PBXGroup;
 			children = (
+				7D1500000000000000000005 /* TodayIsTests */,
 				558A54EA25F6A4C9003E1072 /* TodayIs */,
 				553C68C3268277FB00367E0C /* TodayIsWidget */,
 				55A32EC926EBE5B700E8B853 /* TodayIsWatchApp WatchKit App */,
 				55A32ED526EBE5B800E8B853 /* TodayIsWatchApp WatchKit Extension */,
+				7D1500000000000000000144 /* TodayIsWatchWidget */,
 				553C68BE268277FB00367E0C /* Frameworks */,
 				558A54E925F6A4C9003E1072 /* Products */,
 			);
@@ -350,6 +453,8 @@
 		558A54E925F6A4C9003E1072 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				7D1500000000000000000108 /* TodayIsWatchWidgetExtension.appex */,
+				7D1500000000000000000004 /* TodayIsTests.xctest */,
 				558A54E825F6A4C9003E1072 /* TodayIs.app */,
 				553C68BD268277FB00367E0C /* TodayIsWidgetExtension.appex */,
 				55A32EC226EBE5B700E8B853 /* TodayIsWatchApp.app */,
@@ -361,6 +466,8 @@
 		558A54EA25F6A4C9003E1072 /* TodayIs */ = {
 			isa = PBXGroup;
 			children = (
+				7D150000000000000000030C /* TodayIs.entitlements */,
+				7D1500000000000000000049 /* PrivacyInfo.xcprivacy */,
 				558A54EB25F6A4C9003E1072 /* TodayIsApp.swift */,
 				55C04767261FAB6E000DCD90 /* Screens */,
 				55E77C1B262C99C4000AF1BD /* Views */,
@@ -384,7 +491,6 @@
 		5596692F267816D60080C579 /* Row */ = {
 			isa = PBXGroup;
 			children = (
-				55E5621E266972AC006F77C8 /* APRow.swift */,
 			);
 			path = Row;
 			sourceTree = "<group>";
@@ -394,7 +500,6 @@
 			children = (
 				5598E17C2662FAAA0047B02B /* MoreView.swift */,
 				55E562102668336F006F77C8 /* MoreDetailedView.swift */,
-				55E56214266834D8006F77C8 /* TipJar */,
 				55E56215266834E8006F77C8 /* ChangeIcon */,
 				55E56216266834FA006F77C8 /* Developer */,
 			);
@@ -404,6 +509,7 @@
 		55A32EC926EBE5B700E8B853 /* TodayIsWatchApp WatchKit App */ = {
 			isa = PBXGroup;
 			children = (
+				7D150000000000000000030D /* TodayIsWatchApp.entitlements */,
 				55A32ECA26EBE5B800E8B853 /* Assets.xcassets */,
 				55A32ECC26EBE5B800E8B853 /* Info.plist */,
 			);
@@ -418,8 +524,6 @@
 				5544084A26FF708500B9DB4E /* Screens */,
 				5544084926FF704500B9DB4E /* View */,
 				556C965D26FBAE2A00978D09 /* Alert */,
-				55A32EDC26EBE5B800E8B853 /* NotificationView.swift */,
-				55A32EDA26EBE5B800E8B853 /* NotificationController.swift */,
 				55A32EDE26EBE5B800E8B853 /* ComplicationController.swift */,
 				55A32EE026EBE5B900E8B853 /* Assets.xcassets */,
 				55A32EE526EBE5B900E8B853 /* Info.plist */,
@@ -460,8 +564,13 @@
 		55C04765261FAB54000DCD90 /* Managers */ = {
 			isa = PBXGroup;
 			children = (
-				55E5621C2668488F006F77C8 /* IAPManager.swift */,
+				7D1500000000000000000307 /* PhoneReminderClient.swift */,
+				7D1500000000000000000304 /* ScrapbookSync.swift */,
+				7D1500000000000000000301 /* CloudStore.swift */,
 				5593A01A2AE1D761008FCE1A /* HolidayClient.swift */,
+				7D1500000000000000000040 /* ReminderClient.swift */,
+				7D1500000000000000000048 /* ReviewClient.swift */,
+				7D1500000000000000000044 /* Celebration.swift */,
 			);
 			path = Managers;
 			sourceTree = "<group>";
@@ -469,6 +578,8 @@
 		55C04767261FAB6E000DCD90 /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				7D150000000000000000012A /* Scrapbook */,
+				7D1500000000000000000127 /* Reminder */,
 				55CF60452716613900C2CA8D /* NavigationStyles */,
 				553ED5B2262355DE000D5757 /* NationalDayList */,
 				550714E9263104120036DE22 /* NationalDayDetailView */,
@@ -481,6 +592,7 @@
 		55CB530428E8C4C9007F545C /* Month */ = {
 			isa = PBXGroup;
 			children = (
+				7D1500000000000000000118 /* MonthDomain.swift */,
 				55CB530728E8CA15007F545C /* SelectedMonthView.swift */,
 				5596ABF72AF4791900DB6378 /* MonthFeature.swift */,
 			);
@@ -490,6 +602,7 @@
 		55CF60452716613900C2CA8D /* NavigationStyles */ = {
 			isa = PBXGroup;
 			children = (
+				7D1500000000000000000121 /* TabBarFeatureView.swift */,
 				55A624AA2AF1BA2E00E7B686 /* TabBarFeature.swift */,
 			);
 			path = NavigationStyles;
@@ -503,14 +616,6 @@
 				5574D0D128D7E231008A8936 /* Navigation+Ext.swift */,
 			);
 			path = Extensions;
-			sourceTree = "<group>";
-		};
-		55E56214266834D8006F77C8 /* TipJar */ = {
-			isa = PBXGroup;
-			children = (
-				55E5621226683428006F77C8 /* TipJarView.swift */,
-			);
-			path = TipJar;
 			sourceTree = "<group>";
 		};
 		55E56215266834E8006F77C8 /* ChangeIcon */ = {
@@ -565,6 +670,7 @@
 		55E77C1B262C99C4000AF1BD /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7D1500000000000000000123 /* InkStamp.swift */,
 				5596692F267816D60080C579 /* Row */,
 				55E56234266C4F43006F77C8 /* ListViews */,
 				55E5622E266C4E8E006F77C8 /* Empty States */,
@@ -577,10 +683,78 @@
 			isa = PBXGroup;
 			children = (
 				55E77C1C262C99E4000AF1BD /* TIButton.swift */,
-				550714E62630E2FD0036DE22 /* NationalDayLogo.swift */,
-				55E56237266C5109006F77C8 /* NationalHolidayLinkLogo.swift */,
+				7D1500000000000000000042 /* ShareCard.swift */,
+				7D1500000000000000000047 /* ShareCardPicker.swift */,
 			);
 			path = Buttons;
+			sourceTree = "<group>";
+		};
+		7D1500000000000000000005 /* TodayIsTests */ = {
+			isa = PBXGroup;
+			children = (
+				7D150000000000000000030A /* SyncTests.swift */,
+				7D1500000000000000000003 /* HolidayStoreTests.swift */,
+				7D1500000000000000000043 /* ReminderTests.swift */,
+				7D1500000000000000000046 /* ScrapbookTests.swift */,
+			);
+			path = TodayIsTests;
+			sourceTree = "<group>";
+		};
+		7D1500000000000000000127 /* Reminder */ = {
+			isa = PBXGroup;
+			children = (
+				7D1500000000000000000126 /* ReminderView.swift */,
+			);
+			path = Reminder;
+			sourceTree = "<group>";
+		};
+		7D150000000000000000012A /* Scrapbook */ = {
+			isa = PBXGroup;
+			children = (
+				7D1500000000000000000129 /* ScrapbookView.swift */,
+			);
+			path = Scrapbook;
+			sourceTree = "<group>";
+		};
+		7D1500000000000000000134 /* Month */ = {
+			isa = PBXGroup;
+			children = (
+				7D1500000000000000000133 /* MonthWatchView.swift */,
+			);
+			path = Month;
+			sourceTree = "<group>";
+		};
+		7D1500000000000000000137 /* Scrapbook */ = {
+			isa = PBXGroup;
+			children = (
+				7D1500000000000000000136 /* ScrapbookWatchView.swift */,
+			);
+			path = Scrapbook;
+			sourceTree = "<group>";
+		};
+		7D150000000000000000013A /* Reminder */ = {
+			isa = PBXGroup;
+			children = (
+				7D1500000000000000000139 /* ReminderWatchView.swift */,
+			);
+			path = Reminder;
+			sourceTree = "<group>";
+		};
+		7D150000000000000000013D /* Share */ = {
+			isa = PBXGroup;
+			children = (
+				7D150000000000000000013C /* ShareCardWatchPicker.swift */,
+			);
+			path = Share;
+			sourceTree = "<group>";
+		};
+		7D1500000000000000000144 /* TodayIsWatchWidget */ = {
+			isa = PBXGroup;
+			children = (
+				7D1500000000000000000142 /* TodayIsWatchWidget.swift */,
+				7D1500000000000000000143 /* Info.plist */,
+			);
+			path = TodayIsWatchWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -600,11 +774,7 @@
 			);
 			name = TodayIsWidgetExtension;
 			packageProductDependencies = (
-				553C68D52682845F00367E0C /* SwiftSoup */,
 				55F69BF62B2CA6BE0054F3B8 /* ComposableArchitecture */,
-				552917EA2F586BE400AD317B /* SQLiteData */,
-				552917F02F586C6900AD317B /* StructuredQueries */,
-				552917F22F586C9300AD317B /* Tagged */,
 			);
 			productName = TodayIsWidgetExtension;
 			productReference = 553C68BD268277FB00367E0C /* TodayIsWidgetExtension.appex */;
@@ -626,13 +796,7 @@
 			);
 			name = TodayIs;
 			packageProductDependencies = (
-				553ED5A726225A2A000D5757 /* SwiftSoup */,
-				55E1FF6E26350576007FA5CB /* SwiftUIRefresh */,
-				55E5621A26684839006F77C8 /* Purchases */,
 				5593A0182AE0B1B7008FCE1A /* ComposableArchitecture */,
-				552917E42F57E1C900AD317B /* SQLiteData */,
-				552917E62F57E1D200AD317B /* StructuredQueries */,
-				552917E82F57E1D900AD317B /* Tagged */,
 			);
 			productName = TodayIs;
 			productReference = 558A54E825F6A4C9003E1072 /* TodayIs.app */;
@@ -662,22 +826,53 @@
 				55A32EC326EBE5B700E8B853 /* Resources */,
 				55A32ECD26EBE5B800E8B853 /* Sources */,
 				55A32ECE26EBE5B800E8B853 /* Frameworks */,
+				7D150000000000000000010B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D150000000000000000010A /* PBXTargetDependency */,
+			);
+			name = "TodayIsWatchApp WatchKit App";
+			packageProductDependencies = (
+				55F69BF82B3108D80054F3B8 /* ComposableArchitecture */,
+			);
+			productName = "TodayIsWatchApp WatchKit App";
+			productReference = 55A32EC526EBE5B700E8B853 /* TodayIsWatchApp WatchKit App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7D1500000000000000000009 /* TodayIsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D150000000000000000000C /* Build configuration list for PBXNativeTarget "TodayIsTests" */;
+			buildPhases = (
+				7D1500000000000000000008 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D1500000000000000000007 /* PBXTargetDependency */,
+			);
+			name = TodayIsTests;
+			productName = TodayIsTests;
+			productReference = 7D1500000000000000000004 /* TodayIsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7D1500000000000000000101 /* TodayIsWatchWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D1500000000000000000105 /* Build configuration list for PBXNativeTarget "TodayIsWatchWidgetExtension" */;
+			buildPhases = (
+				7D1500000000000000000102 /* Sources */,
+				7D1500000000000000000103 /* Frameworks */,
+				7D1500000000000000000104 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = "TodayIsWatchApp WatchKit App";
-			packageProductDependencies = (
-				5574D0C528D62DCD008A8936 /* SwiftSoup */,
-				55F69BF82B3108D80054F3B8 /* ComposableArchitecture */,
-				552917EC2F586C5500AD317B /* SQLiteData */,
-				552917EE2F586C5C00AD317B /* StructuredQueries */,
-				552917F42F586CA800AD317B /* Tagged */,
-			);
-			productName = "TodayIsWatchApp WatchKit App";
-			productReference = 55A32EC526EBE5B700E8B853 /* TodayIsWatchApp WatchKit App.app */;
-			productType = "com.apple.product-type.application";
+			name = TodayIsWatchWidgetExtension;
+			productName = TodayIsWatchWidgetExtension;
+			productReference = 7D1500000000000000000108 /* TodayIsWatchWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -712,13 +907,7 @@
 			);
 			mainGroup = 558A54DF25F6A4C9003E1072;
 			packageReferences = (
-				553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
-				55E1FF6D26350576007FA5CB /* XCRemoteSwiftPackageReference "SwiftUIRefresh" */,
-				55E5621926684839006F77C8 /* XCRemoteSwiftPackageReference "purchases-ios" */,
 				5593A0152ADF6CD1008FCE1A /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
-				552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */,
-				552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */,
-				552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */,
 			);
 			productRefGroup = 558A54E925F6A4C9003E1072 /* Products */;
 			projectDirPath = "";
@@ -728,6 +917,8 @@
 				553C68BC268277FB00367E0C /* TodayIsWidgetExtension */,
 				55A32EC126EBE5B700E8B853 /* TodayIsWatchApp */,
 				55A32EC426EBE5B700E8B853 /* TodayIsWatchApp WatchKit App */,
+				7D1500000000000000000101 /* TodayIsWatchWidgetExtension */,
+				7D1500000000000000000009 /* TodayIsTests */,
 			);
 		};
 /* End PBXProject section */
@@ -737,6 +928,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D1500000000000000000099 /* PrivacyInfo.xcprivacy in Resources */,
+				7D1500000000000000000020 /* holidays.json in Resources */,
 				553C68C8268277FC00367E0C /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -745,6 +938,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D150000000000000000009A /* PrivacyInfo.xcprivacy in Resources */,
+				7D1500000000000000000021 /* holidays.json in Resources */,
 				559BC13B2956AC00006013D4 /* Green@2x.png in Resources */,
 				558A54F325F6A4CA003E1072 /* Preview Assets.xcassets in Resources */,
 				558A54F025F6A4CA003E1072 /* Assets.xcassets in Resources */,
@@ -770,9 +965,20 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D150000000000000000009B /* PrivacyInfo.xcprivacy in Resources */,
+				7D1500000000000000000022 /* holidays.json in Resources */,
 				55A32EE426EBE5B900E8B853 /* Preview Assets.xcassets in Resources */,
 				55A32EE126EBE5B900E8B853 /* Assets.xcassets in Resources */,
 				55A32ECB26EBE5B800E8B853 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D1500000000000000000104 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1500000000000000000149 /* PrivacyInfo.xcprivacy in Resources */,
+				7D1500000000000000000148 /* holidays.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -783,10 +989,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D1500000000000000000140 /* HolidayTimeline.swift in Sources */,
+				7D1500000000000000000110 /* Holiday+Samples.swift in Sources */,
+				7D1500000000000000000010 /* HolidayStore.swift in Sources */,
 				55F69BF32B2CA2160054F3B8 /* Holiday.swift in Sources */,
 				553C68CA268277FC00367E0C /* TodayIsWidget.intentdefinition in Sources */,
 				553C68C5268277FB00367E0C /* TodayIsWidget.swift in Sources */,
-				552917DE2F57DE9300AD317B /* DatabaseSchema.swift in Sources */,
 				55F69BF52B2CA2310054F3B8 /* HolidayClient.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -795,13 +1003,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D1500000000000000000308 /* PhoneReminderClient.swift in Sources */,
+				7D1500000000000000000305 /* ScrapbookSync.swift in Sources */,
+				7D1500000000000000000302 /* CloudStore.swift in Sources */,
+				7D150000000000000000012B /* ScrapbookView.swift in Sources */,
+				7D1500000000000000000128 /* ReminderView.swift in Sources */,
+				7D1500000000000000000124 /* InkStamp.swift in Sources */,
+				7D1500000000000000000122 /* TabBarFeatureView.swift in Sources */,
+				7D150000000000000000011F /* NationalDayListDomain.swift in Sources */,
+				7D150000000000000000011C /* NationalDayDomain.swift in Sources */,
+				7D1500000000000000000119 /* MonthDomain.swift in Sources */,
+				7D1500000000000000000116 /* HolidayDetails.swift in Sources */,
+				7D1500000000000000000113 /* Holiday+Style.swift in Sources */,
+				7D150000000000000000010E /* Holiday+Samples.swift in Sources */,
+				7D1500000000000000000011 /* HolidayStore.swift in Sources */,
 				55A624AB2AF1BA2E00E7B686 /* TabBarFeature.swift in Sources */,
-				55E5621D2668488F006F77C8 /* IAPManager.swift in Sources */,
 				55CB530828E8CA15007F545C /* SelectedMonthView.swift in Sources */,
-				550714E72630E2FD0036DE22 /* NationalDayLogo.swift in Sources */,
 				55E5622126697E4A006F77C8 /* IconView.swift in Sources */,
 				55C04760261FAA5A000DCD90 /* Alert.swift in Sources */,
-				55E5621326683428006F77C8 /* TipJarView.swift in Sources */,
 				55E562112668336F006F77C8 /* MoreDetailedView.swift in Sources */,
 				553C68CB268277FC00367E0C /* TodayIsWidget.intentdefinition in Sources */,
 				5596ABF82AF4791900DB6378 /* MonthFeature.swift in Sources */,
@@ -814,13 +1033,17 @@
 				558DE5F22AE8931800E8C581 /* NationalDayDetailFeature.swift in Sources */,
 				55E56230266C4EAB006F77C8 /* EmptyState.swift in Sources */,
 				55E5620F2666B2DB006F77C8 /* Date+Ext.swift in Sources */,
-				552917DF2F57DE9300AD317B /* DatabaseSchema.swift in Sources */,
 				5593A01B2AE1D761008FCE1A /* HolidayClient.swift in Sources */,
 				55E5622A266985EE006F77C8 /* IconNames.swift in Sources */,
 				5593A0172AE0B0F0008FCE1A /* NationalDayListFeature.swift in Sources */,
-				55E56238266C5109006F77C8 /* NationalHolidayLinkLogo.swift in Sources */,
+				7D1500000000000000000092 /* ShareCard.swift in Sources */,
+				7D1500000000000000000097 /* ShareCardPicker.swift in Sources */,
+				7D1500000000000000000091 /* ReminderFeature.swift in Sources */,
+				7D1500000000000000000095 /* ScrapbookFeature.swift in Sources */,
+				7D1500000000000000000090 /* ReminderClient.swift in Sources */,
+				7D1500000000000000000098 /* ReviewClient.swift in Sources */,
+				7D1500000000000000000094 /* Celebration.swift in Sources */,
 				5598E17D2662FAAA0047B02B /* MoreView.swift in Sources */,
-				55E5621F266972AC006F77C8 /* APRow.swift in Sources */,
 				558A54EC25F6A4C9003E1072 /* TodayIsApp.swift in Sources */,
 				55E5620D26667B27006F77C8 /* String+Ext.swift in Sources */,
 				55E562182668351D006F77C8 /* DeveloperView.swift in Sources */,
@@ -831,8 +1054,28 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				552917E02F57DE9300AD317B /* DatabaseSchema.swift in Sources */,
-				55A32EDB26EBE5B800E8B853 /* NotificationController.swift in Sources */,
+				7D1500000000000000000309 /* PhoneReminderClient.swift in Sources */,
+				7D1500000000000000000306 /* ScrapbookSync.swift in Sources */,
+				7D1500000000000000000303 /* CloudStore.swift in Sources */,
+				7D150000000000000000013E /* ShareCardWatchPicker.swift in Sources */,
+				7D150000000000000000013B /* ReminderWatchView.swift in Sources */,
+				7D1500000000000000000138 /* ScrapbookWatchView.swift in Sources */,
+				7D1500000000000000000135 /* MonthWatchView.swift in Sources */,
+				7D1500000000000000000132 /* ReviewClient.swift in Sources */,
+				7D1500000000000000000131 /* ScrapbookFeature.swift in Sources */,
+				7D1500000000000000000130 /* Celebration.swift in Sources */,
+				7D150000000000000000012F /* ShareCard.swift in Sources */,
+				7D150000000000000000012E /* ReminderFeature.swift in Sources */,
+				7D150000000000000000012D /* ReminderClient.swift in Sources */,
+				7D150000000000000000012C /* TabBarFeature.swift in Sources */,
+				7D1500000000000000000125 /* InkStamp.swift in Sources */,
+				7D1500000000000000000120 /* NationalDayListDomain.swift in Sources */,
+				7D150000000000000000011D /* NationalDayDomain.swift in Sources */,
+				7D150000000000000000011A /* MonthDomain.swift in Sources */,
+				7D1500000000000000000117 /* HolidayDetails.swift in Sources */,
+				7D1500000000000000000114 /* Holiday+Style.swift in Sources */,
+				7D150000000000000000010F /* Holiday+Samples.swift in Sources */,
+				7D1500000000000000000012 /* HolidayStore.swift in Sources */,
 				55A32ED926EBE5B800E8B853 /* HolidayWatchView.swift in Sources */,
 				55F69BF42B2CA2240054F3B8 /* Holiday.swift in Sources */,
 				556C966626FE5A6700978D09 /* HolidayWatchDetailView.swift in Sources */,
@@ -843,7 +1086,29 @@
 				55A32ED726EBE5B800E8B853 /* TodayIsApp.swift in Sources */,
 				556C965A26FBADF500978D09 /* TIError.swift in Sources */,
 				556C965C26FBAE0B00978D09 /* Alert.swift in Sources */,
-				55A32EDD26EBE5B800E8B853 /* NotificationView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D1500000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D150000000000000000030B /* SyncTests.swift in Sources */,
+				7D1500000000000000000030 /* HolidayStoreTests.swift in Sources */,
+				7D1500000000000000000093 /* ReminderTests.swift in Sources */,
+				7D1500000000000000000096 /* ScrapbookTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D1500000000000000000102 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1500000000000000000147 /* HolidayStore.swift in Sources */,
+				7D1500000000000000000146 /* Holiday.swift in Sources */,
+				7D1500000000000000000145 /* TodayIsWatchWidget.swift in Sources */,
+				7D1500000000000000000141 /* HolidayTimeline.swift in Sources */,
+				7D1500000000000000000111 /* Holiday+Samples.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -860,6 +1125,16 @@
 			target = 55A32EC426EBE5B700E8B853 /* TodayIsWatchApp WatchKit App */;
 			targetProxy = 55A32EC726EBE5B700E8B853 /* PBXContainerItemProxy */;
 		};
+		7D1500000000000000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 558A54E725F6A4C9003E1072 /* TodayIs */;
+			targetProxy = 7D1500000000000000000006 /* PBXContainerItemProxy */;
+		};
+		7D150000000000000000010A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D1500000000000000000101 /* TodayIsWatchWidgetExtension */;
+			targetProxy = 7D1500000000000000000109 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -869,7 +1144,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 35;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = TodayIsWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -893,7 +1168,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 35;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = TodayIsWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -1035,8 +1310,9 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TodayIs/TodayIs.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 35;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_ASSET_PATHS = "\"TodayIs/Preview Content\"";
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				ENABLE_PREVIEWS = YES;
@@ -1046,7 +1322,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 4.0.1;
+				MARKETING_VERSION = 5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIs;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -1060,8 +1336,9 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TodayIs/TodayIs.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 35;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_ASSET_PATHS = "\"TodayIs/Preview Content\"";
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				ENABLE_PREVIEWS = YES;
@@ -1071,7 +1348,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 4.0.1;
+				MARKETING_VERSION = 5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIs;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -1086,15 +1363,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_COMPLICATION_NAME = Complication;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "TodayIsWatchApp WatchKit App/TodayIsWatchApp.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = "TodayIsWatchApp WatchKit App/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsWatchApp.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1112,15 +1390,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_COMPLICATION_NAME = Complication;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "TodayIsWatchApp WatchKit App/TodayIsWatchApp.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				INFOPLIST_FILE = "TodayIsWatchApp WatchKit App/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsWatchApp.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1135,10 +1414,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsWatchApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1153,10 +1432,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsWatchApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1164,6 +1443,84 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		7D150000000000000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TodayIs.app/TodayIs";
+			};
+			name = Debug;
+		};
+		7D150000000000000000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TodayIs.app/TodayIs";
+			};
+			name = Release;
+		};
+		7D1500000000000000000106 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 38;
+				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
+				INFOPLIST_FILE = TodayIsWatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 5.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsWatchApp.watchkitapp.TodayIsWatchWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		7D1500000000000000000107 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 38;
+				DEVELOPMENT_TEAM = 6JBM5ZNF6C;
+				INFOPLIST_FILE = TodayIsWatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 5.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Swifttom.TodayIsWatchApp.watchkitapp.TodayIsWatchWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
 		};
@@ -1215,142 +1572,42 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		7D150000000000000000000C /* Build configuration list for PBXNativeTarget "TodayIsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D150000000000000000000A /* Debug */,
+				7D150000000000000000000B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D1500000000000000000105 /* Build configuration list for PBXNativeTarget "TodayIsWatchWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D1500000000000000000106 /* Debug */,
+				7D1500000000000000000107 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/pointfreeco/sqlite-data/";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.6.0;
-			};
-		};
-		552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/pointfreeco/swift-structured-queries";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.31.0;
-			};
-		};
-		552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/pointfreeco/swift-tagged";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.10.0;
-			};
-		};
-		553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/scinfu/SwiftSoup";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.3.2;
-			};
-		};
 		5593A0152ADF6CD1008FCE1A /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/pointfreeco/swift-composable-architecture.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.2.0;
-			};
-		};
-		55E1FF6D26350576007FA5CB /* XCRemoteSwiftPackageReference "SwiftUIRefresh" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/timbersoftware/SwiftUIRefresh.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.0.3;
-			};
-		};
-		55E5621926684839006F77C8 /* XCRemoteSwiftPackageReference "purchases-ios" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/RevenueCat/purchases-ios.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.11.1;
+				minimumVersion = 1.27.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		552917E42F57E1C900AD317B /* SQLiteData */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */;
-			productName = SQLiteData;
-		};
-		552917E62F57E1D200AD317B /* StructuredQueries */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */;
-			productName = StructuredQueries;
-		};
-		552917E82F57E1D900AD317B /* Tagged */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */;
-			productName = Tagged;
-		};
-		552917EA2F586BE400AD317B /* SQLiteData */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */;
-			productName = SQLiteData;
-		};
-		552917EC2F586C5500AD317B /* SQLiteData */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E12F57E0CC00AD317B /* XCRemoteSwiftPackageReference "sqlite-data" */;
-			productName = SQLiteData;
-		};
-		552917EE2F586C5C00AD317B /* StructuredQueries */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */;
-			productName = StructuredQueries;
-		};
-		552917F02F586C6900AD317B /* StructuredQueries */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E22F57E13D00AD317B /* XCRemoteSwiftPackageReference "swift-structured-queries" */;
-			productName = StructuredQueries;
-		};
-		552917F22F586C9300AD317B /* Tagged */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */;
-			productName = Tagged;
-		};
-		552917F42F586CA800AD317B /* Tagged */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 552917E32F57E1A200AD317B /* XCRemoteSwiftPackageReference "swift-tagged" */;
-			productName = Tagged;
-		};
-		553C68D52682845F00367E0C /* SwiftSoup */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
-			productName = SwiftSoup;
-		};
-		553ED5A726225A2A000D5757 /* SwiftSoup */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
-			productName = SwiftSoup;
-		};
-		5574D0C528D62DCD008A8936 /* SwiftSoup */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 553ED5A626225A2A000D5757 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
-			productName = SwiftSoup;
-		};
 		5593A0182AE0B1B7008FCE1A /* ComposableArchitecture */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5593A0152ADF6CD1008FCE1A /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
 			productName = ComposableArchitecture;
-		};
-		55E1FF6E26350576007FA5CB /* SwiftUIRefresh */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 55E1FF6D26350576007FA5CB /* XCRemoteSwiftPackageReference "SwiftUIRefresh" */;
-			productName = SwiftUIRefresh;
-		};
-		55E5621A26684839006F77C8 /* Purchases */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 55E5621926684839006F77C8 /* XCRemoteSwiftPackageReference "purchases-ios" */;
-			productName = Purchases;
 		};
 		55F69BF62B2CA6BE0054F3B8 /* ComposableArchitecture */ = {
 			isa = XCSwiftPackageProductDependency;

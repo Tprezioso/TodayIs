@@ -6,21 +6,14 @@
 //
 
 import SwiftUI
-import Dependencies
-import IssueReporting
 
 @main
 struct TodayIsApp: App {
-    @Environment(\.scenePhase) var scenePhase
-    
     init() {
-        withErrorReporting {
-            try prepareDependencies {
-                try $0.bootstrapDatabase()
-            }
-        }
+        ReminderTapDelegate.shared.install()
+        ScrapbookSync.shared.start()
     }
-   
+    
     var body: some Scene {
         WindowGroup {
             TabBarFeatureView(store: .init(initialState: .init()) {

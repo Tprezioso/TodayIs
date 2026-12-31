@@ -22,7 +22,7 @@ struct DeveloperView: View {
                 LinkButtons(url: "https://www.twitter.com/tommyprezioso", title: "X")
                 LinkButtons(url: "https://iosdev.space/@tommyprezioso",  title: "Mastodon")
                 LinkButtons(url: "https://www.github.com/tprezioso",  title: "Github")
-                LinkButtons(url: "https://www.swifttom.com/",  title: "Blog")
+                LinkButtons(url: "https://swiftsips.dev",  title: "Blog")
             }
             Spacer()
         }

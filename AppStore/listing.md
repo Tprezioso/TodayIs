@@ -12,7 +12,7 @@ national,day,calendar,silly,celebrate,daily,widget,reminder,food,scrapbook,card,
 ## Description
 What should you celebrate today? Today Is.... has an answer for every day of the year.
 
-From National Pizza Day to Talk Like a Pirate Day, find more than 1,500 fun, silly and special days, along with major holidays from around the world.
+From National Pizza Day to Talk Like a Pirate Day, find more than 2,300 fun, silly and special days, along with major holidays from around the world.
 
 SOMETHING TO CELEBRATE EVERY DAY
 • See today's and tomorrow's holidays, or look up any date
@@ -69,7 +69,7 @@ Everything that was free is still free. Happy whatever-day-it-is!
 Fun holidays on your wrist
 
 ## Promotional text
-An all-new watch app: 1,500+ holidays, a scrapbook, shareable cards and a watch face complication.
+An all-new watch app: 2,300+ holidays, a scrapbook, shareable cards and a watch face complication.
 
 ## Keywords
 national,day,holiday,calendar,silly,celebrate,daily,complication,reminder,food,scrapbook,card
@@ -77,7 +77,7 @@ national,day,holiday,calendar,silly,celebrate,daily,complication,reminder,food,s
 ## Description
 What should you celebrate today? Raise your wrist and find out.
 
-Today Is.... brings more than 1,500 fun, silly and special days to your Apple Watch, along with major holidays from around the world.
+Today Is.... brings more than 2,300 fun, silly and special days to your Apple Watch, along with major holidays from around the world.
 
 • See today's and tomorrow's holidays, or look up any date
 • Get a fun idea for how to celebrate each one
@@ -95,7 +95,7 @@ Dates for some religious holidays depend on the moon and may vary by a day.
 The watch app is all new!
 
 • Holidays load again, and now work offline
-• More than 1,500 holidays, with a fun way to celebrate each one
+• More than 2,300 holidays, with a fun way to celebrate each one
 • A scrapbook for the holidays you celebrate
 • Cards to share with friends
 • A morning reminder, at a time you choose

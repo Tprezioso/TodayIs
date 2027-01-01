@@ -42,6 +42,7 @@ struct TabBarWatchView: View {
         }
         .tabViewStyle(.page)
         .task { await store.send(.listenForReminderTaps).finish() }
+        .task { await store.send(.listenForPlusChanges).finish() }
         // The only link into the app is the one on the complications.
         .onOpenURL { _ in store.send(.showToday) }
         .onChange(of: scenePhase, initial: true) {

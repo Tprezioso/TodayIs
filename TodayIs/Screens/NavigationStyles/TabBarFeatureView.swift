@@ -89,6 +89,7 @@ struct TabBarFeatureView: View {
             .tint(.red)
         }
         .task { await store.send(.listenForReminderTaps).finish() }
+        .task { await store.send(.listenForPlusChanges).finish() }
         // The only link into the app is the one on the widgets.
         .onOpenURL { _ in store.send(.showToday) }
         .onChange(of: scenePhase, initial: true) {

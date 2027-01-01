@@ -15,7 +15,9 @@ struct ScrapbookFeature {
 
         /// Newest first, grouped by month.
         var pages: [ScrapbookPage] {
-            let holidays = Dictionary(HolidayStore.bundled.holidays.map { ($0.id, $0) }) { first, _ in first }
+            // Someone's own holiday keeps its stamps even after it's removed.
+            let own = PlusStorage.shared.data.customs.values.map(\.holiday)
+            let holidays = Dictionary((own + HolidayStore.bundled.holidays).map { ($0.id, $0) }) { first, _ in first }
             var pages: [ScrapbookPage] = []
             for celebration in celebrations.reversed() {
                 // A holiday could be renamed or dropped in a later version of the app.

@@ -40,6 +40,8 @@ struct NationalDayDetailFeature: View {
 
                 HolidayDateRow(details: details)
 
+                PinButtons(holiday: store.holiday)
+
                 VStack(alignment: .leading, spacing: 10) {
                     Label(
                         store.holiday.celebrationTitle,

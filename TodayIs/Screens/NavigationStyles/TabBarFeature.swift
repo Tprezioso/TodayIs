@@ -33,9 +33,12 @@ struct TabBarFeature {
         case becameActive
         case listenForReminderTaps
         case showToday
+        case listenForPlusChanges
+        case plusChanged
     }
 
     @Dependency(\.reminderClient) var reminderClient
+    @Dependency(\.plusClient) var plusClient
 
     var body: some ReducerOf<Self> {
         Reduce { state, action in
@@ -60,6 +63,17 @@ struct TabBarFeature {
                         await send(.showToday)
                     }
                 }
+
+            case .listenForPlusChanges:
+                return .run { send in
+                    for await _ in plusClient.changes() { await send(.plusChanged) }
+                }
+
+            case .plusChanged:
+                // Someone's own holidays show in the lists and the reminders.
+                return .merge(
+                    .send(.todayViewTab(.onAppear)), .send(.tomorrowViewTab(.onAppear)), .send(.reminder(.refresh))
+                )
 
             case .showToday:
                 // Show today's list, whatever was open before.

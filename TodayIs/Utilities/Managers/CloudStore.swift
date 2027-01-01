@@ -19,4 +19,6 @@ extension NSUbiquitousKeyValueStore: CloudStore {}
 enum CloudKey {
     static let scrapbook = "scrapbook"
     static let phoneReminder = "phoneReminder"
+    static let plusData = "plusData"
+    static let plusOwned = "plusOwned"
 }

@@ -9,13 +9,22 @@ import UniformTypeIdentifiers
 
 enum ShareCardStyle: String, CaseIterable, Identifiable {
     case classic, poster, confetti, minimal
+    case neon, postcard, comic, chalkboard
 
     var id: Self { self }
     var title: String { rawValue.capitalized }
 
-    /// Days of remembrance don't get confetti.
+    /// Part of Today Is Plus.
+    var isPlus: Bool {
+        switch self {
+        case .classic, .poster, .confetti, .minimal: false
+        case .neon, .postcard, .comic, .chalkboard: true
+        }
+    }
+
+    /// Days of remembrance only get the calmer styles.
     static func available(for holiday: Holiday) -> [Self] {
-        holiday.isSolemn == true ? allCases.filter { $0 != .confetti } : allCases
+        holiday.isSolemn == true ? allCases.filter { ![.confetti, .neon, .comic].contains($0) } : allCases
     }
 }
 
@@ -63,6 +72,10 @@ struct ShareCardView: View {
             case .poster: PosterCard(card: card)
             case .confetti: ConfettiCard(card: card)
             case .minimal: MinimalCard(card: card)
+            case .neon: NeonCard(card: card)
+            case .postcard: PostcardCard(card: card)
+            case .comic: ComicCard(card: card)
+            case .chalkboard: ChalkboardCard(card: card)
             }
         }
         .frame(width: ShareCard.size.width, height: ShareCard.size.height)
@@ -325,3 +338,7 @@ private struct MinimalCard: View {
 #Preview("Poster") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .poster)) }
 #Preview("Confetti") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .confetti)) }
 #Preview("Minimal") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .minimal)) }
+#Preview("Neon") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .neon)) }
+#Preview("Postcard") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .postcard)) }
+#Preview("Comic") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .comic)) }
+#Preview("Chalkboard") { ShareCardView(card: ShareCard(holiday: Holiday.samples[0], date: .now, style: .chalkboard)) }

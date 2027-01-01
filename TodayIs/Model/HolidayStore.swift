@@ -30,8 +30,8 @@ public struct HolidayStore: Sendable {
         }
     }()
 
-    /// Holidays on a date. Ones that move each year (like Thanksgiving) come first,
-    /// then the rest in the order they appear in the file.
+    /// Holidays on a date. People's own come first, then ones that move each year
+    /// (like Thanksgiving), then the rest in the order they appear in the file.
     public func holidays(month: Int, day: Int, year: Int) -> [Holiday] {
         let matches = holidays.filter { holiday in
             holiday.date.days(in: year).contains { $0.month == month && $0.day == day }
@@ -39,7 +39,9 @@ public struct HolidayStore: Sendable {
         let isFixed = { (holiday: Holiday) in
             if case .fixed = holiday.date { true } else { false }
         }
-        return matches.filter { !isFixed($0) } + matches.filter(isFixed)
+        let own = matches.filter(\.isCustom)
+        let rest = matches.filter { !$0.isCustom }
+        return own + rest.filter { !isFixed($0) } + rest.filter(isFixed)
     }
 
     public func holidays(on date: Date, timeZone: TimeZone = .current) -> [Holiday] {

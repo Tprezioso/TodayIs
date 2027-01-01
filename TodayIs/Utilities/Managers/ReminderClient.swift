@@ -46,6 +46,43 @@ struct HolidayReminder: Equatable, Sendable {
             )
         }
     }
+
+    /// Leaves room for the daily reminders.
+    static let mostHeadsUps = 20
+
+    /// The next heads-up for each holiday someone asked about, soonest first.
+    static func headsUps(
+        from now: Date,
+        minuteOfDay: Int,
+        pins: [Holiday.ID: HolidayPin],
+        calendar: Calendar,
+        store: HolidayStore
+    ) -> [HolidayReminder] {
+        store.holidays.compactMap { holiday -> (Date, HolidayReminder)? in
+            guard let daysBefore = pins[holiday.id]?.daysBefore else { return nil }
+            // This year's may have passed already, even though the holiday hasn't.
+            for day in holiday.date.upcoming(2, from: now, calendar: calendar) {
+                guard
+                    let early = calendar.date(byAdding: .day, value: -daysBefore, to: day),
+                    let time = calendar.date(
+                        bySettingHour: minuteOfDay / 60, minute: minuteOfDay % 60, second: 0, of: early
+                    ),
+                    time > now
+                else { continue }
+                let when = daysBefore == 1 ? "Tomorrow" : daysBefore == 7 ? "In a week" : "In \(daysBefore) days"
+                return (time, HolidayReminder(
+                    id: "headsup-\(holiday.id)",
+                    title: "\(holiday.emoji) \(when): \(holiday.name)",
+                    body: holiday.celebration,
+                    date: calendar.dateComponents([.year, .month, .day, .hour, .minute], from: time)
+                ))
+            }
+            return nil
+        }
+        .sorted { $0.0 < $1.0 }
+        .prefix(mostHeadsUps)
+        .map(\.1)
+    }
 }
 
 struct ReminderClient: Sendable {
@@ -58,7 +95,7 @@ struct ReminderClient: Sendable {
 }
 
 extension ReminderClient: DependencyKey {
-    static let liveValue = ReminderClient(
+    static let liveValue: ReminderClient = ReminderClient(
         requestPermission: {
             (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
         },
@@ -66,12 +103,12 @@ extension ReminderClient: DependencyKey {
         taps: { ReminderTapDelegate.shared.stream }
     )
 
-    static let testValue = ReminderClient(
+    static let testValue: ReminderClient = ReminderClient(
         requestPermission: { true },
         replaceAll: { _ in },
         taps: { AsyncStream { $0.finish() } }
     )
-    static let previewValue = testValue
+    static let previewValue: ReminderClient = testValue
 }
 
 extension DependencyValues {
@@ -105,7 +142,7 @@ final class ReminderScheduler: @unchecked Sendable {
         lock.withLock {
             // A newer change cancels this one. Running late must not bring the old times back.
             guard !Task.isCancelled else { return }
-            // This app only ever schedules holiday reminders.
+            // This app only ever schedules daily reminders and heads-ups, and both are in the list.
             center.removeAllPendingNotificationRequests()
             center.removeAllDeliveredNotifications()
             for reminder in reminders {

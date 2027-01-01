@@ -40,6 +40,7 @@ struct ReminderFeature {
     private enum CancelID { case schedule }
 
     @Dependency(\.reminderClient) var reminderClient
+    @Dependency(\.plusClient) var plusClient
     @Dependency(\.phoneReminderClient) var phoneReminderClient
     @Dependency(\.date.now) var now
     @Dependency(\.calendar) var calendar
@@ -50,7 +51,7 @@ struct ReminderFeature {
             case .refresh:
                 state.phoneReminder = phoneReminderClient.current().flatMap { $0.through > now ? $0 : nil }
                 if state.phoneReminder != nil { return clear() }
-                return state.isOn ? schedule(state) : .run { _ in await phoneReminderClient.publish(nil) }
+                return schedule(state)
 
             case .listenForPhone:
                 return .run { send in
@@ -69,7 +70,7 @@ struct ReminderFeature {
 
             case .toggled(false):
                 state.$isOn.withLock { $0 = false }
-                return clear()
+                return schedule(state)
 
             case let .permissionReceived(isAllowed):
                 state.isPermissionDenied = !isAllowed
@@ -78,7 +79,7 @@ struct ReminderFeature {
 
             case let .timeChanged(minuteOfDay):
                 state.$minuteOfDay.withLock { $0 = minuteOfDay }
-                return state.isOn ? schedule(state) : .none
+                return schedule(state)
             }
         }
     }
@@ -92,13 +93,25 @@ struct ReminderFeature {
     }
 
     private func schedule(_ state: State) -> Effect<Action> {
-        let reminders = HolidayReminder.upcoming(
+        let data = plusClient.data()
+        let store = HolidayStore.with(data)
+#if os(watchOS)
+        // The iPhone sends these, and its notifications show on the watch.
+        let headsUps: [HolidayReminder] = []
+#else
+        let headsUps = HolidayReminder.headsUps(
+            from: now, minuteOfDay: state.minuteOfDay, pins: data.pins, calendar: calendar, store: store
+        )
+#endif
+        let daily = !state.isOn ? [] : HolidayReminder.upcoming(
             from: now,
             minuteOfDay: state.minuteOfDay,
+            days: HolidayReminder.daysToSchedule - headsUps.count,
             calendar: calendar,
-            store: .bundled
+            store: store
         )
-        let note = reminders.last
+        let reminders = daily + headsUps
+        let note = daily.last
             .flatMap { calendar.date(from: $0.date) }
             .map { PhoneReminder(minuteOfDay: state.minuteOfDay, through: $0) }
         return .run { _ in

@@ -12,6 +12,8 @@ struct TodayIsApp: App {
     init() {
         ReminderTapDelegate.shared.install()
         ScrapbookSync.shared.start()
+        PlusSync.shared.start()
+        PlusPurchases.start()
     }
     
     var body: some Scene {
@@ -19,7 +21,6 @@ struct TodayIsApp: App {
             TabBarFeatureView(store: .init(initialState: .init()) {
                 TabBarFeature()
             })
-            .environmentObject(IconNames())
         }
     }
 }

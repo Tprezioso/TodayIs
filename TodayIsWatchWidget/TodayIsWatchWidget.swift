@@ -6,8 +6,15 @@
 import SwiftUI
 import WidgetKit
 
-/// Today's holiday on watch faces and in the Smart Stack.
 @main
+struct TodayIsWatchWidgetBundle: WidgetBundle {
+    var body: some Widget {
+        TodayIsWatchWidget()
+        CountdownWidget()
+    }
+}
+
+/// Today's holiday on watch faces and in the Smart Stack.
 struct TodayIsWatchWidget: Widget {
     // ComplicationController names this too, to replace the old complications.
     let kind = "TodayIsWatchWidget"

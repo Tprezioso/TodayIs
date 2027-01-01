@@ -23,7 +23,7 @@ extension HolidayClient: DependencyKey {
                 var calendar = Calendar(identifier: .gregorian)
                 calendar.timeZone = timeZone
                 let date = isToday ? now : calendar.date(byAdding: .day, value: 1, to: now)!
-                return HolidayStore.bundled.holidays(on: date, timeZone: timeZone)
+                return HolidayStore.current.holidays(on: date, timeZone: timeZone)
             },
             getMonthsHolidays: { month, day in
                 @Dependency(\.date.now) var now
@@ -34,7 +34,7 @@ extension HolidayClient: DependencyKey {
                 // A date that has passed shows next year's holidays, which is when it comes around again.
                 let hasPassed = (month, day) < (today.month!, today.day!)
                 let year = today.year! + (hasPassed ? 1 : 0)
-                return HolidayStore.bundled.holidays(month: month, day: day, year: year)
+                return HolidayStore.current.holidays(month: month, day: day, year: year)
             }
         )
     }

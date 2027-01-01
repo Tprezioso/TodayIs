@@ -107,7 +107,7 @@ struct ReminderFeatureTests {
         let store = makeStore(scheduled: scheduled)
         await store.send(.refresh)
         await store.finish()
-        #expect(scheduled.value.isEmpty)
+        #expect(scheduled.value == [[]])
     }
 }
 
@@ -128,7 +128,7 @@ struct ShareCardTests {
 
     @Test func solemnDaysHaveNoConfetti() throws {
         let holiday = try #require(HolidayStore.bundled.holidays.first { $0.id == "memorial-day" })
-        #expect(ShareCardStyle.available(for: holiday) == [.classic, .poster, .minimal])
+        #expect(ShareCardStyle.available(for: holiday) == [.classic, .poster, .minimal, .postcard, .chalkboard])
         #expect(ShareCardStyle.available(for: Holiday.samples[0]) == ShareCardStyle.allCases)
     }
 }

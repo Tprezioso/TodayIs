@@ -50,6 +50,7 @@ Dates for some religious holidays depend on the moon and may vary by a day.
 Make every day yours!
 
 • Add your own holidays, like birthdays and anniversaries. The first one is free.
+• Nearly 800 more holidays, with at least six for every day
 • A fresh new app icon, plus eight fun ones to choose from. Miss the original? It's still there as Classic.
 • A tip jar, if you'd like to say thanks
 
